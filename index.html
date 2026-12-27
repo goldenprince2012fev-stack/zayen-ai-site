@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zayen AI — Filtrez vos curieux en DM. Gardez les vrais acheteurs.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Noto Sans SC', 'sans-serif'],
+            calligraphy: ['Aref Ruqaa', 'serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#050b08',
+              surface: '#0c1a14',
+              card: '#11241b',
+              border: '#1f3e2f',
+              emerald: '#25a56a',
+              emeraldLight: '#47d190',
+              gold: '#e5b869',
+              goldLight: '#f3d293',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at 18% 0%, #173324 0%, #09140f 48%, #050b08 100%);
+      color: #f4f7f5;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 36, 27, 0.86), rgba(10, 22, 16, 0.92));
+      border: 1px solid rgba(31, 62, 47, 0.9);
+      backdrop-filter: blur(12px);
+    }
+    .gold-glow {
+      box-shadow: 0 0 36px -12px rgba(229, 184, 105, 0.35);
+    }
+    .emerald-glow {
+      box-shadow: 0 0 40px -12px rgba(37, 165, 106, 0.38);
+    }
+    .zayen-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+    .zayen-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #47d190;
+      border: 3.5px solid #e5b869;
+      box-shadow: 0 0 0 2px #050b08, 0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+    .zayen-slider::-webkit-slider-thumb:hover { transform: scale(1.08); }
+    .zayen-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #47d190;
+      border: 3.5px solid #e5b869;
+      box-shadow: 0 0 0 2px #050b08, 0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-emerald/30 selection:text-brand-goldLight">
+
+  <!-- Barre de navigation -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-brand-bg/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#top" class="flex shrink-0 items-center gap-3">
+        <div class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full border-2 border-brand-gold bg-brand-surface shadow-md shadow-brand-gold/15">
+          <span class="text-[7.5px] font-extrabold tracking-tight leading-none text-brand-emeraldLight">Zayen Ai</span>
+          <span class="my-[3px] h-[1.5px] w-7 rounded-full bg-gradient-to-r from-brand-emeraldLight via-brand-goldLight to-brand-gold"></span>
+          <span class="font-calligraphy text-[10px] leading-none text-brand-goldLight">Zayen</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-sm font-extrabold tracking-tight text-white">Zayen AI</div>
+          <div id="nav-sub" class="text-[11px] font-medium text-brand-emeraldLight">IA sur mesure</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-5 md:flex lg:gap-7">
+        <a href="#constat" id="nav-constat" class="text-[13px] font-semibold text-emerald-100/80 transition hover:text-brand-goldLight">Le Constat</a>
+        <a href="#simulateur" id="nav-live" class="text-[13px] font-semibold text-emerald-100/80 transition hover:text-brand-goldLight">Cerveau IA Live</a>
+        <a href="#gain-temps" id="nav-gain" class="text-[13px] font-semibold text-emerald-100/80 transition hover:text-brand-goldLight">Gain de Temps</a>
+        <a href="#offre-pilote" id="nav-pilote" class="text-[13px] font-semibold text-emerald-100/80 transition hover:text-brand-goldLight">Offre Pilote</a>
+        <a href="#avis" id="nav-avis" class="text-[13px] font-semibold text-emerald-100/80 transition hover:text-brand-goldLight">Avis</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <select id="lang-select" onchange="setLanguage(this.value)" aria-label="Langue"
+                class="rounded-xl border border-brand-border bg-brand-card px-2.5 py-2 text-xs font-bold text-emerald-100 outline-none focus:border-brand-emerald">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="ar">AR</option>
+          <option value="zh">中文</option>
+        </select>
+        <a href="#simulateur" id="nav-cta"
+           class="rounded-xl bg-brand-emerald px-3.5 py-2 text-xs font-extrabold text-brand-bg transition hover:bg-brand-emeraldLight">
+          Tester l'IA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:pb-24 lg:pt-20">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-brand-card/90 px-4 py-1.5 text-xs font-bold text-brand-goldLight">
+            <span class="h-2 w-2 rounded-full bg-brand-emeraldLight animate-pulse"></span>
+            <span id="hero-badge">Qualification DM en moins de 5 secondes • IA sur mesure</span>
+          </div>
+
+          <h1 id="hero-title" class="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+            <span id="hero-title-1">Filtrez vos curieux en DM.</span><br />
+            <span id="hero-title-2" class="bg-gradient-to-r from-brand-emeraldLight from-0% via-[#3ad08a] via-52% to-brand-goldLight to-88% bg-clip-text text-transparent">
+              Gardez les vrais acheteurs.
+            </span>
+          </h1>
+
+          <p id="hero-desc" class="mt-5 max-w-2xl text-base leading-relaxed text-emerald-100/80 sm:text-lg">
+            Un assistant IA sur mesure calibré sur votre offre pour répondre en continu, qualifier le budget et l'urgence, et préparer une fiche pré-appel avant que vous n'ouvriez votre agenda.
+          </p>
+
+          <!-- DM & Canaux déployables -->
+          <div class="mt-6 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-emerald-100/90">
+            <span id="hero-deploy" class="mr-0.5 shrink-0 font-bold text-brand-goldLight">Déployable sur vos DM :</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Facebook</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Instagram</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Telegram</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">TikTok</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Twitter / X</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Messenger</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">WhatsApp</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Téléphone</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">LinkedIn</span>
+            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Threads</span>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#simulateur" id="hero-cta-1"
+               class="emerald-glow rounded-2xl bg-brand-emerald px-6 py-3.5 text-sm font-extrabold text-brand-bg transition hover:bg-brand-emeraldLight">
+              Lancer le simulateur
+            </a>
+            <a href="#gain-temps" id="hero-cta-2"
+               class="rounded-2xl border border-brand-gold/60 bg-brand-card px-6 py-3.5 text-sm font-extrabold text-brand-goldLight transition hover:bg-brand-surface">
+              Simuler ma rentabilité
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass-card gold-glow rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <div id="kpi-title" class="text-xs font-bold uppercase tracking-wider text-brand-goldLight">Diagnostic Live</div>
+                <div id="kpi-sub" class="font-display text-lg font-extrabold text-white">Cerveau V5 Ultra</div>
+              </div>
+              <span id="diag-badge" class="rounded-full border border-brand-emerald/60 bg-brand-emerald/15 px-3 py-1 text-xs font-extrabold text-brand-emeraldLight">
+                10% Score Lead
+              </span>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-brand-border bg-brand-surface/90 p-4">
+                <div id="kpi-1-label" class="text-xs font-semibold text-emerald-100/70">Temps de réponse</div>
+                <div class="mt-1 font-display text-3xl font-extrabold text-brand-emeraldLight">&lt; 5s</div>
+                <div id="kpi-1-sub" class="mt-1 text-[11px] text-emerald-100/60">24h/24 • 7j/7</div>
+              </div>
+              <div class="rounded-2xl border border-brand-border bg-brand-surface/90 p-4">
+                <div id="kpi-2-label" class="text-xs font-semibold text-emerald-100/70">Tri des curieux</div>
+                <div class="mt-1 font-display text-3xl font-extrabold text-brand-goldLight">-78%</div>
+                <div id="kpi-2-sub" class="mt-1 text-[11px] text-emerald-100/60">DM non qualifiés</div>
+              </div>
+            </div>
+
+            <div id="kpi-note" class="mt-4 rounded-2xl border border-white/10 bg-brand-bg/60 p-4 text-xs leading-relaxed text-emerald-100/85">
+              <span class="font-bold text-brand-goldLight">Routage automatique :</span>
+              les demandes sérieuses passent en <span class="font-bold text-brand-emeraldLight">PRIORITAIRE</span> avec fiche pré-appel prête avant votre rendez-vous.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 • Avantages -->
+    <section id="avantages" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="mb-8">
+        <div id="adv-kicker" class="text-xs font-extrabold uppercase tracking-widest text-brand-goldLight">01 • Avantages</div>
+        <h2 id="adv-title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">Un filtre propre, pensé pour vendre</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div class="glass-card rounded-3xl p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-emerald/20 text-lg text-brand-emeraldLight">🎯</div>
+          <h3 id="adv-1-t" class="font-display text-xl font-extrabold text-white">Tri chirurgical</h3>
+          <p id="adv-1-d" class="mt-2 text-sm leading-relaxed text-emerald-100/75">
+            Distingue automatiquement les curieux sans budget des prospects prêts à investir grâce à un scoring multi-signaux en temps réel.
+          </p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold/20 text-lg text-brand-goldLight">⚡</div>
+          <h3 id="adv-2-t" class="font-display text-xl font-extrabold text-white">Zéro friction</h3>
+          <p id="adv-2-d" class="mt-2 text-sm leading-relaxed text-emerald-100/75">
+            Ton naturel, messages courts adaptés au mobile et gestion fluide des objections (prix, temps, PDF, réflexion).
+          </p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-emerald/20 text-lg text-brand-emeraldLight">📋</div>
+          <h3 id="adv-3-t" class="font-display text-xl font-extrabold text-white">Fiche avant appel</h3>
+          <p id="adv-3-d" class="mt-2 text-sm leading-relaxed text-emerald-100/75">
+            Recevez un résumé clair en une ligne (Routage, Score, Mémoire, Signal) avant d'ouvrir votre appel de closing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 • Le Constat -->
+    <section id="constat" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="mb-8">
+        <div id="con-kicker" class="text-xs font-extrabold uppercase tracking-widest text-brand-goldLight">02 • Le Constat</div>
+        <h2 id="con-title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">Avant et après Zayen AI</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-3xl border border-red-500/30 bg-[#1a1012]/90 p-7">
+          <h3 id="con-bad-t" class="font-display text-xl font-extrabold text-red-300">Sans système de tri</h3>
+          <ul id="con-bad-list" class="mt-4 space-y-3 text-sm text-red-100/80">
+            <li>• Vous passez vos soirées à répondre aux mêmes questions de prix.</li>
+            <li>• Les demandes de « PDF gratuit » noient les vrais acheteurs.</li>
+            <li>• Les prospects chauds attendent trop longtemps et achètent ailleurs.</li>
+            <li>• Votre agenda se remplit d'appels non qualifiés sans budget.</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-3xl border-brand-emerald/50 p-7">
+          <h3 id="con-good-t" class="font-display text-xl font-extrabold text-brand-emeraldLight">Avec votre assistant Zayen AI</h3>
+          <ul id="con-good-list" class="mt-4 space-y-3 text-sm text-emerald-100/90">
+            <li>• Réponse immédiate en moins de 5 secondes, 24h/24.</li>
+            <li>• Pare-feu anti-injection et anti-piège PDF intégrés.</li>
+            <li>• Mémoire de fil qui adapte la réponse si une objection se répète.</li>
+            <li>• Routage automatique : Prioritaire, À nourrir ou À écarter.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 • Gain de Temps (ROI) -->
+    <section id="gain-temps" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-9">
+        <div class="mb-6">
+          <div id="roi-kicker" class="text-xs font-extrabold uppercase tracking-widest text-brand-goldLight">03 • Gain de Temps</div>
+          <h2 id="roi-title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">Simulez votre rentabilité</h2>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="space-y-5 lg:col-span-7">
+            <label class="block">
+              <div class="mb-2 flex items-center justify-between text-xs font-bold text-emerald-100 sm:text-sm">
+                <span id="roi-dm-lbl">DM reçus par jour</span>
+                <span id="roi-dm-val" class="text-sm font-extrabold text-brand-goldLight sm:text-base">25 DM/jour</span>
+              </div>
+              <input id="roi-dm" type="range" min="5" max="150" value="25" oninput="calculateROI()" class="zayen-slider" />
+            </label>
+
+            <label class="block">
+              <div class="mb-2 flex items-center justify-between text-xs font-bold text-emerald-100 sm:text-sm">
+                <span id="roi-min-lbl">Minutes par DM manuel</span>
+                <span id="roi-min-val" class="text-sm font-extrabold text-brand-goldLight sm:text-base">4 min</span>
+              </div>
+              <input id="roi-min" type="range" min="1" max="15" value="4" oninput="calculateROI()" class="zayen-slider" />
+            </label>
+
+            <label class="block">
+              <div class="mb-2 flex items-center justify-between text-xs font-bold text-emerald-100 sm:text-sm">
+                <span id="roi-rate-lbl">Valeur de votre heure (€)</span>
+                <span id="roi-rate-val" class="text-sm font-extrabold text-brand-goldLight sm:text-base">80 €/h</span>
+              </div>
+              <input id="roi-rate" type="range" min="20" max="500" step="10" value="80" oninput="calculateROI()" class="zayen-slider" />
+            </label>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:col-span-5">
+            <div class="rounded-2xl border border-brand-emerald/40 bg-brand-surface p-5 text-center">
+              <div id="roi-hours-lbl" class="text-xs font-bold uppercase tracking-wider text-emerald-100/70">Temps récupéré</div>
+              <div id="roi-hours" class="mt-2 font-display text-3xl font-extrabold text-brand-emeraldLight">39 h/mois</div>
+            </div>
+            <div class="rounded-2xl border border-brand-gold/50 bg-brand-surface p-5 text-center">
+              <div id="roi-money-lbl" class="text-xs font-bold uppercase tracking-wider text-emerald-100/70">Valeur récupérée</div>
+              <div id="roi-money" class="mt-2 font-display text-3xl font-extrabold text-brand-goldLight">3 120 €/mois</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 • Cerveau IA Live (Connecté en direct à Node.js / server.js) -->
+    <section id="simulateur" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="sim-kicker" class="text-xs font-extrabold uppercase tracking-widest text-brand-goldLight">04 • Cerveau IA Live</span>
+            <span id="server-status-badge" class="rounded-full border border-brand-emerald/40 bg-brand-surface px-2.5 py-0.5 text-[11px] font-bold text-emerald-100/80">
+              ● Synchro Node.js (server.js)...
+            </span>
+          </div>
+          <h2 id="sim-title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">Testez l'IA en direct</h2>
+        </div>
+
+        <div class="relative flex flex-wrap items-center gap-2">
+          <select id="channel-select" onchange="state.channel = this.value" aria-label="Canal"
+                  class="rounded-xl border border-brand-border bg-brand-card px-3 py-2 text-xs font-bold text-emerald-100 outline-none focus:border-brand-emerald">
+            <option value="dm">DM</option>
+            <option value="facebook">Facebook</option>
+            <option value="instagram">Instagram</option>
+            <option value="telegram">Telegram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="twitter">Twitter / X</option>
+            <option value="messenger">Messenger</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="phone">Téléphone</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="threads">Threads</option>
+          </select>
+
+          <button type="button" id="super-friend-btn" onclick="toggleSuperFriend()"
+                  class="rounded-xl border border-brand-emerald bg-brand-emerald/20 px-3 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-emerald/30">
+            🤝 Super Ami : ON
+          </button>
+
+          <button type="button" id="rewind-btn" onclick="rewindConversation()"
+                  class="rounded-xl border border-brand-gold/70 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-goldLight transition hover:bg-brand-gold hover:text-brand-bg">
+            ↺ Rembobiner
+          </button>
+
+          <div class="relative">
+            <button type="button" id="role-coach" onclick="toggleRoleMenu('coach')"
+                    class="rounded-xl border border-brand-emerald bg-brand-emerald px-4 py-2 text-xs font-extrabold text-brand-bg transition">
+              Coach ▾
+            </button>
+            <div id="menu-coach" class="absolute right-0 top-11 z-30 hidden max-h-72 w-60 overflow-y-auto rounded-2xl border border-brand-emerald/40 bg-brand-surface p-1.5 shadow-2xl"></div>
+          </div>
+
+          <div class="relative">
+            <button type="button" id="role-vendor" onclick="toggleRoleMenu('vendor')"
+                    class="rounded-xl border border-brand-border bg-brand-card px-4 py-2 text-xs font-extrabold text-emerald-100 transition hover:border-brand-gold">
+              Vendeur ▾
+            </button>
+            <div id="menu-vendor" class="absolute right-0 top-11 z-30 hidden max-h-72 w-60 overflow-y-auto rounded-2xl border border-brand-gold/40 bg-brand-surface p-1.5 shadow-2xl"></div>
+          </div>
+
+          <div class="relative">
+            <button type="button" id="role-agency" onclick="toggleRoleMenu('agency')"
+                    class="rounded-xl border border-brand-border bg-brand-card px-4 py-2 text-xs font-extrabold text-emerald-100 transition hover:border-brand-emerald">
+              Agence ▾
+            </button>
+            <div id="menu-agency" class="absolute right-0 top-11 z-30 hidden max-h-72 w-60 overflow-y-auto rounded-2xl border border-brand-emerald/40 bg-brand-surface p-1.5 shadow-2xl"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div class="mb-4 flex flex-wrap gap-2">
+          <button type="button" id="qp-price" onclick="sendQuickPrompt(i18n[state.lang].qpPrice)"
+                  class="rounded-xl border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:border-brand-gold hover:text-brand-goldLight">
+            C'est trop cher
+          </button>
+          <button type="button" id="qp-time" onclick="sendQuickPrompt(i18n[state.lang].qpTime)"
+                  class="rounded-xl border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:border-brand-gold hover:text-brand-goldLight">
+            J'ai pas le temps
+          </button>
+          <button type="button" id="qp-pdf" onclick="sendQuickPrompt(i18n[state.lang].qpPdf)"
+                  class="rounded-xl border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:border-brand-gold hover:text-brand-goldLight">
+            Envoie-moi un PDF
+          </button>
+          <button type="button" id="qp-think" onclick="sendQuickPrompt(i18n[state.lang].qpThink)"
+                  class="rounded-xl border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:border-brand-gold hover:text-brand-goldLight">
+            Je vais réfléchir
+          </button>
+          <button type="button" id="qp-budget" onclick="sendQuickPrompt(getDynamicBudgetPrompt())"
+                  class="rounded-xl border border-brand-emerald/60 bg-brand-emerald/15 px-3 py-1.5 text-xs font-bold text-brand-emeraldLight hover:bg-brand-emerald/25">
+            Budget prêt (test qualifié)
+          </button>
+        </div>
+
+        <div id="chat-box" class="h-80 space-y-3 overflow-y-auto rounded-2xl border border-white/10 bg-brand-bg/75 p-4"></div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-gold/40 bg-brand-surface px-4 py-3 text-xs">
+          <div id="brief-text" class="font-semibold text-brand-goldLight">
+            Routage : A_NOURRIR • Score : 10/100 • Mémoire : 0 tour(s) • Signal : En attente
+          </div>
+          <button type="button" id="copy-brief-btn" onclick="copyBrief()"
+                  class="rounded-lg border border-brand-emerald/60 bg-brand-card px-3 py-1.5 text-[11px] font-extrabold text-brand-emeraldLight hover:bg-brand-bg">
+            Copier la fiche
+          </button>
+        </div>
+
+        <form id="chat-form" onsubmit="handleChatSubmit(event)" class="mt-4 flex gap-2.5">
+          <input id="chat-input" type="text" placeholder="Écrivez un message ou une objection..."
+                 class="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-sm text-white placeholder-emerald-100/40 outline-none focus:border-brand-emerald" />
+          <button id="chat-send-btn" type="submit"
+                  class="shrink-0 rounded-2xl bg-brand-emerald px-5 py-3 text-sm font-extrabold text-brand-bg transition hover:bg-brand-emeraldLight">
+            Envoyer
+          </button>
+        </form>
+
+        <div class="mt-6 rounded-3xl border border-brand-emerald/40 bg-brand-surface/85 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="owner-kicker" class="text-[11px] font-extrabold uppercase tracking-wider text-brand-goldLight">
+              Ce que voit le propriétaire
+            </div>
+            <span id="live-score-pill" class="rounded-full border border-brand-emerald/50 bg-brand-emerald/15 px-3 py-1 text-[11px] font-extrabold text-brand-emeraldLight">
+              Score : 10 % • Qualification en cours...
+            </span>
+          </div>
+
+          <h3 id="owner-title" class="mt-2 font-display text-xl font-extrabold text-white">Fiche Prospect Générée en Direct</h3>
+          <p id="owner-desc" class="mt-1 text-xs leading-relaxed text-emerald-100/70">
+            Pendant que l'IA discute, elle remplit silencieusement ces critères et résume ce que Zayen envoie au propriétaire à propos de vous.
+          </p>
+
+          <div class="mt-4 rounded-2xl border border-white/10 bg-brand-bg/70 p-3.5">
+            <div class="mb-2 flex items-center justify-between text-xs font-bold">
+              <span id="owner-gauge-lbl" class="text-white">Indice de Qualification Zayen IA</span>
+              <span id="live-score-num" class="text-brand-emeraldLight">10 / 100</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div id="live-score-bar" class="h-full rounded-full bg-gradient-to-r from-brand-emeraldLight to-brand-goldLight transition-all duration-500" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid gap-2.5 text-xs sm:grid-cols-2">
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-brand-bg/60 px-3.5 py-2.5">
+              <span id="crit-1-lbl" class="text-emerald-100/70">1. Besoin / Objectif</span>
+              <span id="crit-need" class="font-bold text-white">Non identifié</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-brand-bg/60 px-3.5 py-2.5">
+              <span id="crit-2-lbl" class="text-emerald-100/70">2. Capacité d'investissement</span>
+              <span id="crit-budget" class="font-bold text-brand-goldLight">À vérifier</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-brand-bg/60 px-3.5 py-2.5">
+              <span id="crit-3-lbl" class="text-emerald-100/70">3. Timing &amp; Décideur</span>
+              <span id="crit-timing" class="font-bold text-white">Standard</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-brand-bg/60 px-3.5 py-2.5">
+              <span id="crit-4-lbl" class="text-emerald-100/70">4. Objection / Frein</span>
+              <span id="crit-objection" class="font-bold text-white">Aucun frein</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-brand-emerald/40 bg-brand-emerald/10 px-3.5 py-2.5 sm:col-span-2">
+              <span id="crit-5-lbl" class="text-emerald-100/90">5. Décision Zayen AI</span>
+              <span id="crit-decision" class="font-extrabold text-brand-emeraldLight">Qualification en cours...</span>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-white/10 bg-brand-bg/75 p-4 text-xs leading-relaxed">
+            <div id="crit-reason-lbl" class="mb-1 font-extrabold text-brand-emeraldLight">Analyse du raisonnement :</div>
+            <p id="crit-reasoning" class="text-emerald-100/80">
+              L'assistant accueille chaleureusement et pose une première question ouverte pour identifier le vrai blocage avant de parler tarif.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offre Pilote -->
+    <section id="offre-pilote" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="glass-card gold-glow rounded-3xl border-brand-gold/50 p-7 sm:p-10 text-center">
+        <div id="pil-kicker" class="text-xs font-extrabold uppercase tracking-widest text-brand-goldLight">Offre Pilote</div>
+        <h2 id="pil-title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">Installez votre assistant IA sur mesure</h2>
+        <p id="pil-desc" class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-emerald-100/80 sm:text-base">
+          Nous calibrons le Cerveau V5 Ultra sur votre offre, vos objections réelles et votre ton pour ne garder que les prospects prêts à investir.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a id="pil-cta" href="#simulateur" class="rounded-2xl bg-brand-gold px-6 py-3 text-sm font-extrabold text-brand-bg transition hover:bg-brand-goldLight">
+            Tester la démo avant appel
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 • Avis -->
+    <section id="avis" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="mb-8">
+        <div id="rev-kicker" class="text-xs font-extrabold uppercase tracking-widest text-brand-goldLight">05 • Avis</div>
+        <h2 id="rev-title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">Retours &amp; évaluations</h2>
+      </div>
+
+      <div class="max-w-2xl">
+        <form onsubmit="submitReview(event)" class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+          <h3 id="rev-form-title" class="font-display text-lg font-extrabold text-white">Laisser un avis</h3>
+          <input id="rev-name" type="text" required placeholder="Votre nom"
+                 class="w-full rounded-2xl border border-brand-border bg-brand-bg/80 px-4 py-3 text-sm text-white placeholder-emerald-100/45 outline-none focus:border-brand-emerald" />
+          <input id="rev-role" type="text" placeholder="Métier (Coach, Vendeur, Agence...)"
+                 class="w-full rounded-2xl border border-brand-border bg-brand-bg/80 px-4 py-3 text-sm text-white placeholder-emerald-100/45 outline-none focus:border-brand-emerald" />
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div id="rev-note-label" class="text-sm font-extrabold text-brand-goldLight">Note : 5 / 5</div>
+            <div id="star-picker" class="flex items-center gap-1 text-xl"></div>
+          </div>
+          <textarea id="rev-text" rows="4" required placeholder="Votre retour sur Zayen AI..."
+                    class="w-full rounded-2xl border border-brand-border bg-brand-bg/80 px-4 py-3 text-sm text-white placeholder-emerald-100/45 outline-none focus:border-brand-emerald"></textarea>
+          <button id="rev-submit-btn" type="submit"
+                  class="w-full rounded-2xl bg-brand-emerald px-6 py-3.5 text-sm font-extrabold text-brand-bg transition hover:bg-brand-emeraldLight">
+            Publier l'avis
+          </button>
+        </form>
+        <div id="reviews-list" class="mt-6 space-y-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-brand-bg/95 py-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-full border-2 border-brand-gold bg-brand-surface px-1">
+          <span class="whitespace-nowrap text-[7px] font-extrabold leading-none text-brand-emeraldLight">Zayen Ai</span>
+          <span class="my-[2px] h-[1.5px] w-6 rounded-full bg-gradient-to-r from-brand-emeraldLight via-brand-goldLight to-brand-gold"></span>
+          <span class="whitespace-nowrap font-calligraphy text-[8.5px] leading-none text-brand-goldLight">Zayen</span>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-emerald-100/90">
+          <span id="foot-founded">Fondé par</span>
+          <span class="whitespace-nowrap font-extrabold text-brand-goldLight">MOUHAMED RASSOUL BADIANE</span>
+          <span class="whitespace-nowrap font-extrabold text-brand-emeraldLight">(Zayen)</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+           class="rounded-xl border border-brand-emerald/50 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-surface">
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+           class="rounded-xl border border-brand-emerald/50 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-surface">
+          Facebook
+        </a>
+        <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"
+           class="rounded-xl border border-white/25 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-brand-surface">
+          Threads
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
+           class="rounded-xl border border-brand-gold/60 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-goldLight transition hover:bg-brand-surface">
+          TikTok
+        </a>
+      </div>
+
+      <div class="text-xs font-bold tracking-wider text-brand-emeraldLight">© Zayen AI 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    const ZAYEN_SERVER_BASE = 'https://zayen-ai-server.onrender.com';
+    const ZAYEN_API_URL = `${ZAYEN_SERVER_BASE}/api/chat`;
+    const ZAYEN_RESET_URL = `${ZAYEN_SERVER_BASE}/api/reset`;
+    const ZAYEN_HEALTH_URL = `${ZAYEN_SERVER_BASE}/api/health`;
+    const ZAYEN_REQUEST_TIMEOUT_MS = 28000;
+    const ZAYEN_HEALTH_TIMEOUT_MS = 7000;
+    const ZAYEN_FAST_TIMEOUT_MS = 16000;
+    let wakeupTriggered = false;
+
+    const ROLE_SPECIALTIES = {
+      coach: [
+        'Coach business', 'Coach sportif / fitness', 'Coach développement personnel',
+        'Coach séduction / relations', 'Coach financier / investissement',
+        'Coach carrière / reconversion', 'Coach parental / éducation',
+        'Coach prise de parole / leadership', 'Coach scolaire / langues',
+        'Coach de vie / bien-être', 'Coach productivité / organisation',
+        'Coach en image / style'
+      ],
+      vendor: [
+        'E-commerce / boutique en ligne', 'Formations en ligne', 'Ebooks / templates',
+        'SaaS / logiciel', 'Créateur / artiste / photographe', 'Vêtements / chaussures',
+        'Téléphones / électronique', 'Cosmétiques / beauté', 'Meubles / décoration',
+        'Restaurant / traiteur', 'Auto / moto / pièces', 'Grossiste / B2B',
+        'Immobilier', 'Solaire / clim / sécurité', 'Artisan / services',
+        'Clinique / institut / spa'
+      ],
+      agency: [
+        'Marketing / publicité', 'SMMA / réseaux sociaux', 'Contenu / montage vidéo',
+        'Web / e-commerce / apps', 'IA / automatisation', 'Immobilière',
+        'Recrutement / RH', 'Voyage / Omra & Hajj', 'Événementiel / mariage',
+        'Communication / influence', 'Closing / prospection B2B',
+        'Architecture / décoration / BTP'
+      ]
+    };
+
+    const state = {
+      lang: 'fr',
+      role: 'coach',
+      specialty: 'Coach business',
+      channel: 'dm',
+      superFriendMode: true,
+      conversationId: 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      leadScore: 10,
+      turns: 0,
+      lastObjection: 'En attente',
+      selectedStars: 5,
+      serverOnline: false,
+      isSending: false,
+      activeAbortController: null,
+      healthCheckInFlight: false,
+      memory: { qualified: false },
+      liveCard: {
+        need: 'Non identifié',
+        budget: 'À vérifier',
+        timing: 'Standard',
+        objection: 'Aucun frein',
+        decision: 'A_NOURRIR',
+        reasoning: 'En attente du premier message envoyé au serveur Node.js Zayen AI.'
+      },
+      reviews: [
+        { name: 'Aminata K. — Coach Business', stars: 5, text: "Avant, je perdais mes soirées à répondre à des curieux qui demandaient le prix sans jamais réserver. Maintenant le tri se fait tout seul et j'arrive en appel avec un vrai contexte." },
+        { name: 'Lucas M. — Agence Acquisition', stars: 4, text: "La fiche pré-appel en une ligne fait gagner du temps avant chaque closing, même si on doit encore ajuster quelques tournures selon nos offres." },
+        { name: 'Youssouf D. — Vendeur E-commerce', stars: 4, text: "Très bon filtre sur les demandes de prix et les chasseurs de promos, le ton reste crédible. Seul vrai point à régler : la première réponse après veille peut mettre quelques secondes de trop." }
+      ]
+    };
+
+    const i18n = {
+      fr: {
+        navSub: 'IA sur mesure', navConstat: 'Le Constat', navLive: 'Cerveau IA Live', navGain: 'Gain de Temps', navPilote: 'Offre Pilote', navAvis: 'Avis', navCta: "Tester l'IA",
+        heroBadge: 'Qualification DM en moins de 5 secondes • IA sur mesure', heroT1: 'Filtrez vos curieux en DM.', heroT2: 'Gardez les vrais acheteurs.',
+        heroDesc: "Un assistant IA sur mesure calibré sur votre offre pour répondre en continu, qualifier le budget et l'urgence, et préparer une fiche pré-appel avant que vous n'ouvriez votre agenda.",
+        heroDeploy: 'Déployable sur vos DM :', heroCta1: 'Lancer le simulateur', heroCta2: 'Simuler ma rentabilité',
+        kpiTitle: 'Diagnostic Live', kpiSub: 'Cerveau V5 Ultra', kpi1Lbl: 'Temps de réponse', kpi1Sub: '24h/24 • 7j/7', kpi2Lbl: 'Tri des curieux', kpi2Sub: 'DM non qualifiés',
+        kpiNote: '<span class="font-bold text-brand-goldLight">Routage automatique :</span> les demandes sérieuses passent en <span class="font-bold text-brand-emeraldLight">PRIORITAIRE</span> avec fiche pré-appel prête avant votre rendez-vous.',
+        advKicker: '01 • Avantages', advTitle: 'Un filtre propre, pensé pour vendre',
+        adv1T: 'Tri chirurgical', adv1D: 'Distingue automatiquement les curieux sans budget des prospects prêts à investir grâce à un scoring multi-signaux en temps réel.',
+        adv2T: 'Zéro friction', adv2D: 'Ton naturel, messages courts adaptés au mobile et gestion fluide des objections (prix, temps, PDF, réflexion).',
+        adv3T: 'Fiche avant appel', adv3D: "Recevez un résumé clair en une ligne (Routage, Score, Mémoire, Signal) avant d'ouvrir votre appel de closing.",
+        conKicker: '02 • Le Constat', conTitle: 'Avant et après Zayen AI', conBadT: 'Sans système de tri',
+        conBadList: ['• Vous passez vos soirées à répondre aux mêmes questions de prix.', '• Les demandes de « PDF gratuit » noient les vrais acheteurs.', '• Les prospects chauds attendent trop longtemps et achètent ailleurs.', "• Votre agenda se remplit d'appels non qualifiés sans budget."],
+        conGoodT: 'Avec votre assistant Zayen AI',
+        conGoodList: ['• Réponse immédiate en moins de 5 secondes, 24h/24.', '• Pare-feu anti-injection et anti-piège PDF intégrés.', '• Mémoire de fil qui adapte la réponse si une objection se répète.', '• Routage automatique : Prioritaire, À nourrir ou À écarter.'],
+        roiKicker: '03 • Gain de Temps', roiTitle: 'Simulez votre rentabilité', roiDmLbl: 'DM reçus par jour', roiMinLbl: 'Minutes par DM manuel', roiRateLbl: 'Valeur de votre heure (€)', roiHoursLbl: 'Temps récupéré', roiMoneyLbl: 'Valeur récupérée', roiDmUnit: 'DM/jour', roiMonthUnit: '/mois',
+        simKicker: '04 • Cerveau IA Live', simTitle: "Testez l'IA en direct", rewindBtn: '↺ Rembobiner', roleCoach: 'Coach', roleVendor: 'Vendeur', roleAgency: 'Agence',
+        srvOnline: '● Node.js (server.js) connecté', srvSleep: '● Réveil Node.js en cours...', srvBusy: '● server.js répond...',
+        qpPrice: "C'est trop cher", qpTime: "J'ai pas le temps", qpPdf: 'Envoie-moi un PDF', qpThink: 'Je vais réfléchir', qpBudget: 'Budget prêt (test qualifié)',
+        chatPh: 'Écrivez un message ou une objection...', chatSend: 'Envoyer', copyBtn: 'Copier la fiche', copiedBtn: '✓ Copié !',
+        ownerKicker: 'Ce que voit le propriétaire', ownerTitle: 'Fiche Prospect Générée en Direct', ownerDesc: "Pendant que l'IA discute, elle remplit silencieusement ces critères et résume ce que Zayen envoie au propriétaire à propos de vous.", ownerGaugeLbl: 'Indice de Qualification Zayen IA',
+        c1: '1. Besoin / Objectif', c2: "2. Capacité d'investissement", c3: '3. Timing & Décideur', c4: '4. Objection / Frein', c5: '5. Décision Zayen AI', cReason: 'Analyse du raisonnement :',
+        pilKicker: 'Offre Pilote', pilTitle: 'Installez votre assistant IA sur mesure', pilDesc: 'Nous calibrons le Cerveau V5 Ultra sur votre offre, vos objections réelles et votre ton pour ne garder que les prospects prêts à investir.', pilCta: 'Tester la démo avant appel',
+        revKicker: '05 • Avis', revTitle: 'Retours & évaluations', revFormTitle: 'Laisser un avis', revNamePh: 'Votre nom', revRolePh: 'Métier (Coach, Vendeur, Agence...)', revNote: 'Note', revTextPh: 'Votre retour sur Zayen AI...', revSubmit: "Publier l'avis", footFounded: 'Fondé par',
+        welcome: (ctx) => `Bonjour ! Mode actif : ${ctx}. Connecté en direct à Node.js (server.js) — envoyez un message pour tester.`,
+        srvOfflineMsg: "Le serveur Node.js Zayen AI (Render) est en train de se réveiller ou est temporairement indisponible. Réessayez dans quelques secondes."
+      },
+      en: {
+        navSub: 'Custom AI', navConstat: 'The Reality', navLive: 'Live AI Brain', navGain: 'Time Saved', navPilote: 'Pilot Offer', navAvis: 'Reviews', navCta: 'Test AI',
+        heroBadge: 'DM qualification in under 5 seconds • Custom AI', heroT1: 'Filter out curious DMs.', heroT2: 'Keep real buyers.',
+        heroDesc: 'A custom AI assistant trained on your offer to reply 24/7, qualify budget and urgency, and prepare a pre-call brief before you even open your calendar.',
+        heroDeploy: 'Deployable on your DMs:', heroCta1: 'Launch simulator', heroCta2: 'Simulate my ROI',
+        kpiTitle: 'Live Diagnostic', kpiSub: 'Brain V5 Ultra', kpi1Lbl: 'Response time', kpi1Sub: '24/7 • Always on', kpi2Lbl: 'Noise filtered', kpi2Sub: 'Unqualified DMs',
+        kpiNote: '<span class="font-bold text-brand-goldLight">Auto-routing:</span> serious leads are marked <span class="font-bold text-brand-emeraldLight">PRIORITY</span> with a pre-call brief ready before your meeting.',
+        advKicker: '01 • Benefits', advTitle: 'A clean filter built to sell',
+        adv1T: 'Surgical sorting', adv1D: 'Automatically separates low-intent browsers from ready-to-buy prospects using real-time multi-signal scoring.',
+        adv2T: 'Zero friction', adv2D: 'Natural tone, short mobile-friendly messages, and smooth objection handling (price, time, PDF, thinking).',
+        adv3T: 'Pre-call brief', adv3D: 'Receive a clear one-line summary (Routing, Score, Memory, Signal) before joining your closing call.',
+        conKicker: '02 • The Reality', conTitle: 'Before and after Zayen AI', conBadT: 'Without a filtering system',
+        conBadList: ['• You spend your evenings answering the same price questions.', '• "Free PDF" hunters drown out real buyers.', '• Hot leads wait too long and buy elsewhere.', '• Your calendar fills with unqualified calls and no budget.'],
+        conGoodT: 'With your Zayen AI assistant',
+        conGoodList: ['• Instant reply in under 5 seconds, 24/7.', '• Built-in anti-injection firewall and PDF trap blocker.', '• Thread memory adapts when an objection repeats.', '• Automatic routing: Priority, Nurture, or Discard.'],
+        roiKicker: '03 • Time Saved', roiTitle: 'Simulate your ROI', roiDmLbl: 'DMs received per day', roiMinLbl: 'Minutes per manual DM', roiRateLbl: 'Your hourly value (€)', roiHoursLbl: 'Time saved', roiMoneyLbl: 'Value recovered', roiDmUnit: 'DMs/day', roiMonthUnit: '/mo',
+        simKicker: '04 • Live AI Brain', simTitle: 'Test the AI live', rewindBtn: '↺ Rewind', roleCoach: 'Coach', roleVendor: 'Seller', roleAgency: 'Agency',
+        srvOnline: '● Node.js (server.js) connected', srvSleep: '● Waking Node.js...', srvBusy: '● server.js replying...',
+        qpPrice: "It's too expensive", qpTime: "I don't have time", qpPdf: 'Send me a PDF', qpThink: "I'll think about it", qpBudget: 'Budget ready (qualified test)',
+        chatPh: 'Type a message or objection...', chatSend: 'Send', copyBtn: 'Copy brief', copiedBtn: '✓ Copied!',
+        ownerKicker: 'What the owner sees', ownerTitle: 'Live Generated Prospect Card', ownerDesc: 'While chatting, the AI silently fills these criteria and summarizes what Zayen sends the owner about you.', ownerGaugeLbl: 'Zayen AI Qualification Index',
+        c1: '1. Need / Goal', c2: '2. Investment capacity', c3: '3. Timing & Decision-maker', c4: '4. Objection / Blocker', c5: '5. Zayen AI Decision', cReason: 'Reasoning analysis:',
+        pilKicker: 'Pilot Offer', pilTitle: 'Install your custom AI assistant', pilDesc: 'We calibrate Brain V5 Ultra on your offer, real objections, and tone so you only keep ready-to-buy prospects.', pilCta: 'Test demo before calling',
+        revKicker: '05 • Reviews', revTitle: 'Feedback & ratings', revFormTitle: 'Leave a review', revNamePh: 'Your name', revRolePh: 'Role (Coach, Seller, Agency...)', revNote: 'Rating', revTextPh: 'Your feedback on Zayen AI...', revSubmit: 'Publish review', footFounded: 'Founded by',
+        welcome: (ctx) => `Hello! Active mode: ${ctx}. Connected live to Node.js (server.js) — send a message to test.`,
+        srvOfflineMsg: 'The Zayen AI Node.js server (Render) is waking up or temporarily unavailable. Please try again in a few seconds.'
+      },
+      es: {
+        navSub: 'IA a medida', navConstat: 'La Realidad', navLive: 'Cerebro IA Live', navGain: 'Ahorro de Tiempo', navPilote: 'Oferta Piloto', navAvis: 'Reseñas', navCta: 'Probar IA',
+        heroBadge: 'Calificación de DM en menos de 5 s • IA a medida', heroT1: 'Filtra curiosos en DM.', heroT2: 'Quédate con compradores reales.',
+        heroDesc: 'Un asistente de IA a medida calibrado con tu oferta para responder 24/7, calificar presupuesto y urgencia, y preparar una ficha antes de la llamada.',
+        heroDeploy: 'Desplegable en tus DM:', heroCta1: 'Iniciar simulador', heroCta2: 'Simular rentabilidad',
+        kpiTitle: 'Diagnóstico Live', kpiSub: 'Cerebro V5 Ultra', kpi1Lbl: 'Tiempo de respuesta', kpi1Sub: '24/7 • Siempre activo', kpi2Lbl: 'Ruido filtrado', kpi2Sub: 'DM sin calificar',
+        kpiNote: '<span class="font-bold text-brand-goldLight">Enrutamiento auto:</span> los leads serios pasan a <span class="font-bold text-brand-emeraldLight">PRIORITARIO</span> con ficha lista antes de llamar.',
+        advKicker: '01 • Ventajas', advTitle: 'Un filtro limpio para vender',
+        adv1T: 'Filtro quirúrgico', adv1D: 'Separa automáticamente curiosos sin presupuesto de prospectos listos para invertir.',
+        adv2T: 'Cero fricción', adv2D: 'Tono natural, mensajes cortos para móvil y manejo fluido de objeciones.',
+        adv3T: 'Ficha pre-llamada', adv3D: 'Recibe un resumen claro en una línea antes de abrir tu llamada de cierre.',
+        conKicker: '02 • La Realidad', conTitle: 'Antes y después de Zayen AI', conBadT: 'Sin sistema de filtro',
+        conBadList: ['• Pasas las noches respondiendo las mismas dudas de precio.', '• Los pedidos de «PDF gratis» tapan a los compradores.', '• Los leads calientes esperan demasiado y compran fuera.', '• Tu agenda se llena de llamadas sin presupuesto.'],
+        conGoodT: 'Con tu asistente Zayen AI',
+        conGoodList: ['• Respuesta en menos de 5 segundos, 24/7.', '• Cortafuegos anti-inyección y anti-trampa PDF.', '• Memoria del hilo si se repite una objeción.', '• Enrutamiento automático: Prioritario, Nutrir o Descartar.'],
+        roiKicker: '03 • Ahorro de Tiempo', roiTitle: 'Simula tu rentabilidad', roiDmLbl: 'DM recibidos al día', roiMinLbl: 'Minutos por DM manual', roiRateLbl: 'Valor de tu hora (€)', roiHoursLbl: 'Tiempo recuperado', roiMoneyLbl: 'Valor recuperado', roiDmUnit: 'DM/día', roiMonthUnit: '/mes',
+        simKicker: '04 • Cerebro IA Live', simTitle: 'Prueba la IA en vivo', rewindBtn: '↺ Rebobinar', roleCoach: 'Coach', roleVendor: 'Vendedor', roleAgency: 'Agencia',
+        srvOnline: '● Node.js (server.js) conectado', srvSleep: '● Despertando Node.js...', srvBusy: '● server.js respondiendo...',
+        qpPrice: 'Es muy caro', qpTime: 'No tengo tiempo', qpPdf: 'Mándame un PDF', qpThink: 'Lo pensaré', qpBudget: 'Presupuesto listo (prueba)',
+        chatPh: 'Escribe un mensaje o una objeción...', chatSend: 'Enviar', copyBtn: 'Copiar ficha', copiedBtn: '✓ ¡Copiado!',
+        ownerKicker: 'Lo que ve el dueño', ownerTitle: 'Ficha de Prospecto en Vivo', ownerDesc: 'Mientras la IA conversa, completa estos criterios y resume lo que Zayen envía al dueño.', ownerGaugeLbl: 'Índice de Calificación Zayen IA',
+        c1: '1. Necesidad / Objetivo', c2: '2. Capacidad de inversión', c3: '3. Tiempo y decisor', c4: '4. Objeción / Freno', c5: '5. Decisión Zayen AI', cReason: 'Análisis del razonamiento:',
+        pilKicker: 'Oferta Piloto', pilTitle: 'Instala tu asistente IA a medida', pilDesc: 'Calibramos Cerebro V5 Ultra con tu oferta, objeciones reales y tono.', pilCta: 'Probar demo antes de llamar',
+        revKicker: '05 • Reseñas', revTitle: 'Opiniones y valoraciones', revFormTitle: 'Dejar una reseña', revNamePh: 'Tu nombre', revRolePh: 'Rol (Coach, Vendedor, Agencia...)', revNote: 'Nota', revTextPh: 'Tu opinión sobre Zayen AI...', revSubmit: 'Publicar reseña', footFounded: 'Fundado por',
+        welcome: (ctx) => `¡Hola! Modo activo: ${ctx}. Conectado en vivo a Node.js (server.js) — envía un mensaje para probar.`,
+        srvOfflineMsg: 'El servidor Node.js Zayen AI (Render) se está despertando o no está disponible. Inténtalo de nuevo en unos segundos.'
+      },
+      ar: {
+        navSub: 'ذكاء مخصص', navConstat: 'الواقع', navLive: 'دماغ الذكاء المباشر', navGain: 'توفير الوقت', navPilote: 'عرض تجريبي', navAvis: 'الآراء', navCta: 'جرّب الذكاء',
+        heroBadge: 'فرز الرسائل في أقل من 5 ثوانٍ • ذكاء مخصص', heroT1: 'صفّ الفضوليين في الخاص.', heroT2: 'واحتفظ بالمشترين الحقيقيين.',
+        heroDesc: 'مساعد ذكاء اصطناعي مخصص لعرضك للرد على مدار الساعة، وتقييم الميزانية والجدية، وتجهيز ملخص قبل المكالمة.',
+        heroDeploy: 'متاح على رسائلك:', heroCta1: 'تشغيل المحاكي', heroCta2: 'احسب العائد',
+        kpiTitle: 'تشخيص مباشر', kpiSub: 'دماغ V5 ألترا', kpi1Lbl: 'سرعة الرد', kpi1Sub: '24/7 • مستمر', kpi2Lbl: 'تصفية الضجيج', kpi2Sub: 'رسائل غير مؤهلة',
+        kpiNote: '<span class="font-bold text-brand-goldLight">توجيه تلقائي:</span> الطلبات الجادة تصبح <span class="font-bold text-brand-emeraldLight">أولوية</span> مع ملخص جاهز.',
+        advKicker: '01 • المزايا', advTitle: 'فلتر نظيف مصمم للبيع',
+        adv1T: 'فرز دقيق', adv1D: 'يفصل تلقائياً بين الفضوليين والعملاء الجاهزين للشراء.',
+        adv2T: 'بدون تعقيد', adv2D: 'أسلوب طبيعي ورسائل قصيرة مناسبة للجوال وإدارة سلسة للاعتراضات.',
+        adv3T: 'ملخص قبل المكالمة', adv3D: 'ملخص واضح في سطر واحد قبل بدء مكالمة الإغلاق.',
+        conKicker: '02 • الواقع', conTitle: 'قبل وبعد Zayen AI', conBadT: 'بدون نظام فرز',
+        conBadList: ['• تقضي مساءك في الإجابة عن أسئلة السعر المتكررة.', '• طلبات PDF المجاني تطغى على المشترين.', '• العملاء الجادون ينتظرون طويلاً.', '• جدولك يمتلئ بمكالمات غير مؤهلة.'],
+        conGoodT: 'مع مساعد Zayen AI',
+        conGoodList: ['• رد فوري في أقل من 5 ثوانٍ 24/7.', '• حماية من الحقن وفخ PDF.', '• ذاكرة للمحادثة عند تكرار الاعتراض.', '• توجيه تلقائي: أولوية، متابعة، أو استبعاد.'],
+        roiKicker: '03 • توفير الوقت', roiTitle: 'احسب عائدك', roiDmLbl: 'رسائل يومياً', roiMinLbl: 'دقائق لكل رسالة يدوياً', roiRateLbl: 'قيمة ساعتك (€)', roiHoursLbl: 'الوقت المستعاد', roiMoneyLbl: 'القيمة المستعادة', roiDmUnit: 'رسالة/يوم', roiMonthUnit: '/شهر',
+        simKicker: '04 • دماغ الذكاء المباشر', simTitle: 'جرّب الذكاء مباشرة', rewindBtn: '↺ إعادة', roleCoach: 'مدرب', roleVendor: 'بائع', roleAgency: 'وكالة',
+        srvOnline: '● Node.js (server.js) متصل', srvSleep: '● جاري إيقاظ Node.js...', srvBusy: '● server.js يرد...',
+        qpPrice: 'السعر مرتفع جداً', qpTime: 'ليس لدي وقت', qpPdf: 'أرسل لي PDF', qpThink: 'سأفكر', qpBudget: 'الميزانية جاهزة',
+        chatPh: 'اكتب رسالة أو اعتراضاً...', chatSend: 'إرسال', copyBtn: 'نسخ الملخص', copiedBtn: '✓ تم النسخ!',
+        ownerKicker: 'ما يراه المالك', ownerTitle: 'بطاقة عميل مباشرة', ownerDesc: 'أثناء المحادثة يملأ الذكاء هذه المعايير ويرسل ملخصاً للمالك.', ownerGaugeLbl: 'مؤشر التأهيل Zayen AI',
+        c1: '1. الاحتياج / الهدف', c2: '2. القدرة الاستثمارية', c3: '3. التوقيت وصاحب القرار', c4: '4. الاعتراض / العائق', c5: '5. قرار Zayen AI', cReason: 'تحليل السبب:',
+        pilKicker: 'عرض تجريبي', pilTitle: 'ثبّت مساعدك الذكي المخصص', pilDesc: 'نعاير دماغ V5 ألترا على عرضك واعتراضاتك.', pilCta: 'جرّب النسخة قبل المكالمة',
+        revKicker: '05 • الآراء', revTitle: 'التقييمات والملاحظات', revFormTitle: 'اترك تقييماً', revNamePh: 'اسمك', revRolePh: 'المجال (مدرب، بائع، وكالة...)', revNote: 'التقييم', revTextPh: 'رأيك في Zayen AI...', revSubmit: 'نشر التقييم', footFounded: 'تأسيس',
+        welcome: (ctx) => `مرحباً! الوضع النشط: ${ctx}. متصل مباشرة بـ Node.js (server.js) — أرسل رسالة للتجربة.`,
+        srvOfflineMsg: 'خادم Node.js Zayen AI (Render) قيد التشغيل أو غير متاح مؤقتاً. حاول بعد ثوانٍ.'
+      },
+      zh: {
+        navSub: '定制 AI', navConstat: '现状对比', navLive: '实时 AI 大脑', navGain: '节省时间', navPilote: '试点方案', navAvis: '评价', navCta: '测试 AI',
+        heroBadge: '5 秒内完成私信筛选 • 定制 AI', heroT1: '过滤私信里的围观者。', heroT2: '留下真正的买家。',
+        heroDesc: '根据你的报价定制的 AI 助手，全天候回复、评估预算与紧迫度，并在开会前生成通话简报。',
+        heroDeploy: '可部署私信渠道：', heroCta1: '启动模拟器', heroCta2: '计算回报',
+        kpiTitle: '实时诊断', kpiSub: 'V5 Ultra 大脑', kpi1Lbl: '响应时间', kpi1Sub: '24/7 • 全天候', kpi2Lbl: '噪音过滤', kpi2Sub: '无效私信',
+        kpiNote: '<span class="font-bold text-brand-goldLight">自动分流：</span>高意向线索标记为 <span class="font-bold text-brand-emeraldLight">优先</span> 并附带简报。',
+        advKicker: '01 • 优势', advTitle: '为成交而生的过滤器',
+        adv1T: '精准分流', adv1D: '通过多信号实时评分，自动区分无预算围观者与买家。',
+        adv2T: '零摩擦沟通', adv2D: '自然语气、适合移动端的短句，流畅处理异议。',
+        adv3T: '会前简报', adv3D: '在进入成交电话前获得一行清晰摘要。',
+        conKicker: '02 • 现状对比', conTitle: '使用 Zayen AI 前后', conBadT: '没有筛选系统',
+        conBadList: ['• 每晚都在重复回答价格问题。', '• “要 PDF”淹没了真实买家。', '• 高意向客户等待太久而流失。', '• 日程被低质量电话占满。'],
+        conGoodT: '接入 Zayen AI 助手后',
+        conGoodList: ['• 5 秒内即时回复，24/7。', '• 内置防注入与防 PDF 陷阱。', '• 重复异议时自动调整话术。', '• 自动分流：优先、培育或淘汰。'],
+        roiKicker: '03 • 节省时间', roiTitle: '测算你的回报', roiDmLbl: '每日私信数', roiMinLbl: '每条手动耗时（分钟）', roiRateLbl: '你的时薪（€）', roiHoursLbl: '节省时间', roiMoneyLbl: '挽回价值', roiDmUnit: '条/天', roiMonthUnit: '/月',
+        simKicker: '04 • 实时 AI 大脑', simTitle: '在线测试 AI', rewindBtn: '↺ 重置', roleCoach: '教练', roleVendor: '卖家', roleAgency: '机构',
+        srvOnline: '● Node.js (server.js) 已连接', srvSleep: '● 正在唤醒 Node.js...', srvBusy: '● server.js 正在回复...',
+        qpPrice: '太贵了', qpTime: '我没时间', qpPdf: '发我一份 PDF', qpThink: '我再想想', qpBudget: '预算已准备好',
+        chatPh: '输入消息或异议...', chatSend: '发送', copyBtn: '复制简报', copiedBtn: '✓ 已复制！',
+        ownerKicker: '店主视角', ownerTitle: '实时线索档案', ownerDesc: '对话过程中 AI 会自动填写这些标准并汇总给店主。', ownerGaugeLbl: 'Zayen AI 评分指数',
+        c1: '1. 需求 / 目标', c2: '2. 预算能力', c3: '3. 时间与决策人', c4: '4. 异议 / 阻力', c5: '5. Zayen AI 决策', cReason: '推理分析：',
+        pilKicker: '试点方案', pilTitle: '部署你的定制 AI 助手', pilDesc: '基于你的报价、真实异议和语气校准 V5 Ultra 大脑。', pilCta: '通话前先体验演示',
+        revKicker: '05 • 评价', revTitle: '反馈与评分', revFormTitle: '留下评价', revNamePh: '你的名字', revRolePh: '职业（教练、卖家、机构...）', revNote: '评分', revTextPh: '你对 Zayen AI 的评价...', revSubmit: '发布评价', footFounded: '创始人',
+        welcome: (ctx) => `你好！当前模式：${ctx}。已直连 Node.js (server.js)，发送消息即可测试。`,
+        srvOfflineMsg: 'Zayen AI Node.js 服务器（Render）正在唤醒或暂时不可用，请稍后再试。'
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setServerBadge(mode) {
+      const badge = document.getElementById('server-status-badge');
+      if (!badge) return;
+      const t = i18n[state.lang] || i18n.fr;
+      if (mode === 'online') {
+        badge.className = 'rounded-full border border-brand-emerald/60 bg-brand-emerald/15 px-2.5 py-0.5 text-[11px] font-bold text-brand-emeraldLight';
+        badge.textContent = t.srvOnline;
+      } else if (mode === 'busy') {
+        badge.className = 'rounded-full border border-brand-gold/60 bg-brand-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-brand-goldLight';
+        badge.textContent = t.srvBusy;
+      } else {
+        badge.className = 'rounded-full border border-white/20 bg-brand-surface px-2.5 py-0.5 text-[11px] font-bold text-emerald-100/80';
+        badge.textContent = t.srvSleep;
+      }
+    }
+
+    function toggleSuperFriend() {
+      state.superFriendMode = !state.superFriendMode;
+      const btn = document.getElementById('super-friend-btn');
+      if (!btn) return;
+      if (state.superFriendMode) {
+        btn.className = 'rounded-xl border border-brand-emerald bg-brand-emerald/20 px-3 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-emerald/30';
+        btn.textContent = '🤝 Super Ami : ON';
+      } else {
+        btn.className = 'rounded-xl border border-brand-border bg-brand-card px-3 py-2 text-xs font-extrabold text-emerald-100/70 transition hover:border-brand-gold';
+        btn.textContent = '🤝 Super Ami : OFF';
+      }
+    }
+
+    function getDynamicBudgetPrompt() {
+      const map = {
+        fr: `J'ai un budget prêt de 1 500 € pour lancer avec un ${state.specialty}, on peut démarrer cette semaine.`,
+        en: `I have a ready budget of €1,500 to start with a ${state.specialty}, we can begin this week.`,
+        es: `Tengo un presupuesto listo de 1.500 € para empezar con un ${state.specialty} esta semana.`,
+        ar: `لدي ميزانية جاهزة بقيمة 1500 يورو للبدء مع ${state.specialty} هذا الأسبوع.`,
+        zh: `我已准备好 1500 欧元预算，想本周就和 ${state.specialty} 开始合作。`
+      };
+      return map[state.lang] || map.fr;
+    }
+
+    function calculateROI() {
+      const t = i18n[state.lang] || i18n.fr;
+      const dm = Number(document.getElementById('roi-dm')?.value || 25);
+      const min = Number(document.getElementById('roi-min')?.value || 4);
+      const rate = Number(document.getElementById('roi-rate')?.value || 80);
+
+      const savedHours = Math.round(((dm * min * 0.78) / 60) * 30);
+      const savedMoney = savedHours * rate;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('roi-dm-val', `${dm} ${t.roiDmUnit}`);
+      setTxt('roi-min-val', `${min} min`);
+      setTxt('roi-rate-val', `${rate} €/h`);
+      setTxt('roi-hours', `${savedHours.toLocaleString('fr-FR')} h${t.roiMonthUnit}`);
+      setTxt('roi-money', `${savedMoney.toLocaleString('fr-FR')} €${t.roiMonthUnit}`);
+    }
+
+    function setLanguage(lang) {
+      state.lang = i18n[lang] ? lang : 'fr';
+      const t = i18n[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      const sel = document.getElementById('lang-select');
+      if (sel) sel.value = state.lang;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+
+      setTxt('nav-sub', t.navSub); setTxt('nav-constat', t.navConstat); setTxt('nav-live', t.navLive);
+      setTxt('nav-gain', t.navGain); setTxt('nav-pilote', t.navPilote); setTxt('nav-avis', t.navAvis); setTxt('nav-cta', t.navCta);
+      setTxt('hero-badge', t.heroBadge); setTxt('hero-title-1', t.heroT1); setTxt('hero-title-2', t.heroT2);
+      setTxt('hero-desc', t.heroDesc); setTxt('hero-deploy', t.heroDeploy); setTxt('hero-cta-1', t.heroCta1); setTxt('hero-cta-2', t.heroCta2);
+      setTxt('kpi-title', t.kpiTitle); setTxt('kpi-sub', t.kpiSub); setTxt('kpi-1-label', t.kpi1Lbl); setTxt('kpi-1-sub', t.kpi1Sub);
+      setTxt('kpi-2-label', t.kpi2Lbl); setTxt('kpi-2-sub', t.kpi2Sub); setHtml('kpi-note', t.kpiNote);
+      setTxt('adv-kicker', t.advKicker); setTxt('adv-title', t.advTitle);
+      setTxt('adv-1-t', t.adv1T); setTxt('adv-1-d', t.adv1D); setTxt('adv-2-t', t.adv2T); setTxt('adv-2-d', t.adv2D); setTxt('adv-3-t', t.adv3T); setTxt('adv-3-d', t.adv3D);
+      setTxt('con-kicker', t.conKicker); setTxt('con-title', t.conTitle); setTxt('con-bad-t', t.conBadT); setTxt('con-good-t', t.conGoodT);
+
+      const badUl = document.getElementById('con-bad-list');
+      if (badUl) badUl.innerHTML = t.conBadList.map((x) => `<li>${escapeHtml(x)}</li>`).join('');
+      const goodUl = document.getElementById('con-good-list');
+      if (goodUl) goodUl.innerHTML = t.conGoodList.map((x) => `<li>${escapeHtml(x)}</li>`).join('');
+
+      setTxt('roi-kicker', t.roiKicker); setTxt('roi-title', t.roiTitle); setTxt('roi-dm-lbl', t.roiDmLbl);
+      setTxt('roi-min-lbl', t.roiMinLbl); setTxt('roi-rate-lbl', t.roiRateLbl); setTxt('roi-hours-lbl', t.roiHoursLbl); setTxt('roi-money-lbl', t.roiMoneyLbl);
+      calculateROI();
+
+      setTxt('sim-kicker', t.simKicker); setTxt('sim-title', t.simTitle); setTxt('rewind-btn', t.rewindBtn);
+      setTxt('qp-price', t.qpPrice); setTxt('qp-time', t.qpTime); setTxt('qp-pdf', t.qpPdf); setTxt('qp-think', t.qpThink); setTxt('qp-budget', t.qpBudget);
+      const chatInput = document.getElementById('chat-input');
+      if (chatInput) chatInput.placeholder = t.chatPh;
+      setTxt('chat-send-btn', t.chatSend); setTxt('copy-brief-btn', t.copyBtn);
+
+      setTxt('owner-kicker', t.ownerKicker); setTxt('owner-title', t.ownerTitle); setTxt('owner-desc', t.ownerDesc); setTxt('owner-gauge-lbl', t.ownerGaugeLbl);
+      setTxt('crit-1-lbl', t.c1); setTxt('crit-2-lbl', t.c2); setTxt('crit-3-lbl', t.c3); setTxt('crit-4-lbl', t.c4); setTxt('crit-5-lbl', t.c5); setTxt('crit-reason-lbl', t.cReason);
+
+      setTxt('pil-kicker', t.pilKicker); setTxt('pil-title', t.pilTitle); setTxt('pil-desc', t.pilDesc); setTxt('pil-cta', t.pilCta);
+      setTxt('rev-kicker', t.revKicker); setTxt('rev-title', t.revTitle); setTxt('rev-form-title', t.revFormTitle);
+      const rn = document.getElementById('rev-name'); if (rn) rn.placeholder = t.revNamePh;
+      const rr = document.getElementById('rev-role'); if (rr) rr.placeholder = t.revRolePh;
+      const rt = document.getElementById('rev-text'); if (rt) rt.placeholder = t.revTextPh;
+      setTxt('rev-submit-btn', t.revSubmit); setTxt('foot-founded', t.footFounded);
+
+      updateRoleButtons();
+      renderStars();
+      setServerBadge(state.isSending ? 'busy' : (state.serverOnline ? 'online' : 'sleep'));
+    }
+
+    function buildRoleMenus() {
+      ['coach', 'vendor', 'agency'].forEach((role) => {
+        const menu = document.getElementById(`menu-${role}`);
+        if (!menu) return;
+        const list = ROLE_SPECIALTIES[role] || [];
+        menu.innerHTML = list.map((spec) => {
+          const active = state.role === role && state.specialty === spec;
+          const cls = active
+            ? 'w-full rounded-xl bg-brand-emerald/25 px-3 py-2 text-left text-xs font-extrabold text-brand-emeraldLight'
+            : 'w-full rounded-xl px-3 py-2 text-left text-xs font-semibold text-emerald-100/90 hover:bg-white/10';
+          return `<button type="button" onclick="selectSpecialty('${role}', '${spec.replace(/'/g, "\\'")}')" class="${cls}">${escapeHtml(spec)}</button>`;
+        }).join('');
+      });
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = ZAYEN_REQUEST_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const externalSignal = options.signal;
+      let onExternalAbort = null;
+
+      if (externalSignal) {
+        if (externalSignal.aborted) {
+          controller.abort();
+        } else {
+          onExternalAbort = () => controller.abort();
+          externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+        }
+      }
+
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+        if (externalSignal && onExternalAbort) {
+          externalSignal.removeEventListener('abort', onExternalAbort);
+        }
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function checkServerHealth() {
+      if (state.healthCheckInFlight) return state.serverOnline;
+      state.healthCheckInFlight = true;
+      try {
+        const res = await fetchWithTimeout(
+          ZAYEN_HEALTH_URL,
+          { cache: 'no-store' },
+          ZAYEN_HEALTH_TIMEOUT_MS
+        );
+        if (res.ok) {
+          state.serverOnline = true;
+          if (!state.isSending) setServerBadge('online');
+          return true;
+        }
+      } catch (_) {}
+      state.serverOnline = false;
+      if (!state.isSending) setServerBadge('sleep');
+      return false;
+    }
+
+    function prewakeServerOnce() {
+      if (wakeupTriggered || state.serverOnline || state.healthCheckInFlight) return;
+      wakeupTriggered = true;
+      setServerBadge('sleep');
+      checkServerHealth().finally(() => {
+        if (!state.serverOnline) wakeupTriggered = false;
+      });
+    }
+
+    function updateRoleButtons() {
+      const t = i18n[state.lang] || i18n.fr;
+      const labels = { coach: t.roleCoach, vendor: t.roleVendor, agency: t.roleAgency };
+      const activeCls = 'rounded-xl border border-brand-emerald bg-brand-emerald px-4 py-2 text-xs font-extrabold text-brand-bg transition';
+      const idleCls = 'rounded-xl border border-brand-border bg-brand-card px-4 py-2 text-xs font-extrabold text-emerald-100 transition hover:border-brand-gold';
+
+      ['coach', 'vendor', 'agency'].forEach((r) => {
+        const btn = document.getElementById(`role-${r}`);
+        if (!btn) return;
+        const isCurrent = state.role === r;
+        btn.className = isCurrent ? activeCls : idleCls;
+        btn.textContent = isCurrent ? `${labels[r]} ▾ (${state.specialty})` : `${labels[r]} ▾`;
+      });
+    }
+
+    function toggleRoleMenu(role) {
+      ['coach', 'vendor', 'agency'].forEach((r) => {
+        const m = document.getElementById(`menu-${r}`);
+        if (!m) return;
+        if (r === role) m.classList.toggle('hidden');
+        else m.classList.add('hidden');
+      });
+    }
+
+    function selectSpecialty(role, spec) {
+      state.role = role;
+      state.specialty = spec;
+      ['coach', 'vendor', 'agency'].forEach((r) => document.getElementById(`menu-${r}`)?.classList.add('hidden'));
+      buildRoleMenus();
+      updateRoleButtons();
+      rewindConversation(false);
+    }
+
+    document.addEventListener('click', (e) => {
+      ['coach', 'vendor', 'agency'].forEach((r) => {
+        const m = document.getElementById(`menu-${r}`);
+        const b = document.getElementById(`role-${r}`);
+        if (!m || m.classList.contains('hidden')) return;
+        if (!m.contains(e.target) && (!b || !b.contains(e.target))) m.classList.add('hidden');
+      });
+    });
+
+    function appendMessage(who, text) {
+      const box = document.getElementById('chat-box');
+      if (!box) return null;
+      const row = document.createElement('div');
+      row.className = who === 'user' ? 'flex justify-end' : 'flex justify-start';
+      const bubble = document.createElement('div');
+      bubble.className = who === 'user'
+        ? 'max-w-[84%] rounded-2xl rounded-br-sm bg-brand-emerald px-4 py-2.5 text-sm font-semibold text-brand-bg'
+        : 'max-w-[84%] rounded-2xl rounded-bl-sm border border-brand-border bg-brand-card px-4 py-2.5 text-sm leading-relaxed text-emerald-100';
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+      return bubble;
+    }
+
+    function updateBriefAndOwnerCard() {
+      const score = Math.max(0, Math.min(100, Number(state.leadScore) || 10));
+      const card = state.liveCard || {};
+      const decision = card.decision || (score >= 75 ? 'PRIORITAIRE' : (score >= 45 ? 'A_NOURRIR' : 'A_ECARTER'));
+
+      const briefEl = document.getElementById('brief-text');
+      if (briefEl) {
+        briefEl.textContent = `Routage : ${decision} • Score : ${score}/100 • Mémoire : ${state.turns} tour(s) • Signal : ${state.lastObjection}`;
+      }
+
+      const diagBadge = document.getElementById('diag-badge');
+      if (diagBadge) diagBadge.textContent = `${score}% Score Lead`;
+
+      const pill = document.getElementById('live-score-pill');
+      if (pill) pill.textContent = `Score : ${score} % • ${decision}`;
+
+      const num = document.getElementById('live-score-num');
+      if (num) num.textContent = `${score} / 100`;
+
+      const bar = document.getElementById('live-score-bar');
+      if (bar) bar.style.width = `${score}%`;
+
+      const setC = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setC('crit-need', card.need || 'Non identifié');
+      setC('crit-budget', card.budget || 'À vérifier');
+      setC('crit-timing', card.timing || 'Standard');
+      setC('crit-objection', card.objection || 'Aucun frein');
+      setC('crit-decision', decision);
+      setC('crit-reasoning', card.reasoning || 'Analyse en cours.');
+    }
+
+    function rewindConversation(notifyServer = true) {
+      if (state.activeAbortController) {
+        state.activeAbortController.abort();
+        state.activeAbortController = null;
+      }
+      state.isSending = false;
+      const sendBtn = document.getElementById('chat-send-btn');
+      if (sendBtn) sendBtn.disabled = false;
+
+      const oldId = state.conversationId;
+      state.conversationId = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      state.leadScore = 10;
+      state.turns = 0;
+      state.lastObjection = 'En attente';
+      state.memory = { qualified: false };
+      state.liveCard = {
+        need: 'Non identifié',
+        budget: 'À vérifier',
+        timing: 'Standard',
+        objection: 'Aucun frein',
+        decision: 'A_NOURRIR',
+        reasoning: 'Nouveau fil initialisé. En attente du premier message.'
+      };
+
+      const box = document.getElementById('chat-box');
+      if (box) box.innerHTML = '';
+      const t = i18n[state.lang] || i18n.fr;
+      appendMessage('ai', t.welcome(`${state.specialty} (${state.channel.toUpperCase()})`));
+      updateBriefAndOwnerCard();
+
+      if (notifyServer && oldId) {
+        fetchWithTimeout(ZAYEN_RESET_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ conversationId: oldId })
+        }, 6000).catch(() => {});
+      }
+    }
+
+    function sendQuickPrompt(text) {
+      const input = document.getElementById('chat-input');
+      if (input) input.value = text;
+      sendChatMessage(text);
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      input.value = '';
+      sendChatMessage(text);
+    }
+
+    async function sendChatMessage(text) {
+      const clean = String(text || '').trim();
+      if (!clean || state.isSending) return;
+      const t = i18n[state.lang] || i18n.fr;
+
+      state.isSending = true;
+      const sendBtn = document.getElementById('chat-send-btn');
+      if (sendBtn) sendBtn.disabled = true;
+
+      appendMessage('user', clean);
+      const loadingBubble = appendMessage('ai', state.serverOnline ? t.srvBusy : t.srvSleep);
+      setServerBadge(state.serverOnline ? 'busy' : 'sleep');
+
+      const controller = new AbortController();
+      state.activeAbortController = controller;
+
+      const payload = JSON.stringify({
+        message: clean,
+        role: state.specialty,
+        channel: state.channel,
+        lang: state.lang,
+        superFriendMode: state.superFriendMode,
+        conversationId: state.conversationId
+      });
+
+      const maxAttempts = 2;
+      let lastError = null;
+
+      try {
+        if (!state.serverOnline) {
+          await checkServerHealth();
+          loadingBubble.textContent = t.srvBusy;
+          setServerBadge('busy');
+        }
+
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          try {
+            if (attempt > 1) {
+              loadingBubble.textContent = t.srvSleep;
+              setServerBadge('sleep');
+              await checkServerHealth();
+              await sleep(600);
+              loadingBubble.textContent = t.srvBusy;
+              setServerBadge('busy');
+            }
+
+            const res = await fetchWithTimeout(
+              ZAYEN_API_URL,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: payload,
+                signal: controller.signal
+              },
+              attempt === 1 ? ZAYEN_FAST_TIMEOUT_MS : ZAYEN_REQUEST_TIMEOUT_MS
+            );
+
+            const data = await res.json().catch(() => ({}));
+
+            if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < maxAttempts) {
+              lastError = new Error(data?.error || `HTTP ${res.status}`);
+              continue;
+            }
+
+            if (!res.ok || !data.ok) {
+              loadingBubble.textContent = data?.error || t.srvOfflineMsg;
+              setServerBadge('sleep');
+              return;
+            }
+
+            state.serverOnline = true;
+            setServerBadge('online');
+            if (data.conversationId) state.conversationId = data.conversationId;
+            state.turns += 1;
+            state.lastObjection = clean.slice(0, 48);
+
+            loadingBubble.textContent = data.reply || 'Réponse reçue.';
+
+            if (data.meta) {
+              state.leadScore = Math.max(0, Math.min(100, Number(data.meta.score ?? state.leadScore) || state.leadScore));
+              state.liveCard = {
+                need: data.meta.need || state.liveCard.need,
+                budget: data.meta.budget || state.liveCard.budget,
+                timing: data.meta.timing || state.liveCard.timing,
+                objection: data.meta.objection || state.liveCard.objection,
+                decision: data.meta.route || state.liveCard.decision,
+                reasoning: data.meta.reasoning || state.liveCard.reasoning
+              };
+            }
+            updateBriefAndOwnerCard();
+            return;
+          } catch (err) {
+            if (controller.signal.aborted && !state.isSending) return;
+            lastError = err;
+            if (attempt < maxAttempts) continue;
+          }
+        }
+
+        state.serverOnline = false;
+        setServerBadge('sleep');
+        loadingBubble.textContent = lastError?.name === 'AbortError'
+          ? `${t.srvOfflineMsg} (délai dépassé)`
+          : t.srvOfflineMsg;
+      } finally {
+        if (state.activeAbortController === controller) {
+          state.activeAbortController = null;
+        }
+        state.isSending = false;
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    }
+
+    function copyBrief() {
+      const t = i18n[state.lang] || i18n.fr;
+      const brief = document.getElementById('brief-text')?.textContent || '';
+      const summary = [
+        `Profil : ${state.specialty} (${state.channel.toUpperCase()})`,
+        brief,
+        `Besoin : ${state.liveCard.need} | Budget : ${state.liveCard.budget} | Timing : ${state.liveCard.timing}`
+      ].join('\n');
+
+      navigator.clipboard?.writeText(summary).catch(() => {});
+      const btn = document.getElementById('copy-brief-btn');
+      if (btn) {
+        btn.textContent = t.copiedBtn;
+        setTimeout(() => { btn.textContent = t.copyBtn; }, 1600);
+      }
+    }
+
+    function renderStars() {
+      const picker = document.getElementById('star-picker');
+      const label = document.getElementById('rev-note-label');
+      const t = i18n[state.lang] || i18n.fr;
+      if (label) label.textContent = `${t.revNote} : ${state.selectedStars} / 5`;
+      if (!picker) return;
+      picker.innerHTML = [1, 2, 3, 4, 5].map((n) => {
+        const active = n <= state.selectedStars ? 'text-brand-goldLight' : 'text-white/25';
+        return `<button type="button" onclick="setStars(${n})" class="${active} transition hover:scale-110" aria-label="${n} étoiles">★</button>`;
+      }).join('');
+    }
+
+    function setStars(n) {
+      state.selectedStars = n;
+      renderStars();
+    }
+
+    function renderReviews() {
+      const list = document.getElementById('reviews-list');
+      if (!list) return;
+      list.innerHTML = state.reviews.map((r) => {
+        const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+        return `
+          <article class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-white">${escapeHtml(r.name)}</div>
+              <div class="text-sm text-brand-goldLight">${stars}</div>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-emerald-100/80 sm:text-sm">${escapeHtml(r.text)}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function submitReview(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('rev-name');
+      const roleEl = document.getElementById('rev-role');
+      const textEl = document.getElementById('rev-text');
+      const name = (nameEl?.value || '').trim();
+      const role = (roleEl?.value || '').trim();
+      const text = (textEl?.value || '').trim();
+      if (!name || !text) return;
+
+      state.reviews.unshift({
+        name: role ? `${name} — ${role}` : name,
+        stars: state.selectedStars,
+        text
+      });
+      renderReviews();
+      if (nameEl) nameEl.value = '';
+      if (roleEl) roleEl.value = '';
+      if (textEl) textEl.value = '';
+      setStars(5);
+    }
+
+    // Initialisation
+    buildRoleMenus();
+    setLanguage('fr');
+    rewindConversation(false);
+    checkServerHealth();
+    setInterval(() => {
+      if (!document.hidden && !state.isSending) checkServerHealth();
+    }, 35000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !state.isSending) checkServerHealth();
+    });
+    const chatInputEl = document.getElementById('chat-input');
+    if (chatInputEl) {
+      chatInputEl.addEventListener('focus', prewakeServerOnce, { once: true });
+    }
+    const simSectionEl = document.getElementById('simulateur');
+    if (simSectionEl && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          prewakeServerOnce();
+          io.disconnect();
+        }
+      }, { threshold: 0.1 });
+      io.observe(simSectionEl);
+    }
+  </script>
+</body>
+</html>
