@@ -4,6 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zayen AI — Filtrez vos curieux en DM. Gardez les vrais acheteurs.</title>
+  <meta name="description" content="Zayen AI est un assistant IA sur mesure (Cerveau V5 Ultra) qui répond en moins de 5 secondes en DM (Instagram, WhatsApp, Facebook, Messenger, TikTok, Telegram, LinkedIn), qualifie le budget et l'urgence, et trie les curieux des vrais acheteurs 24h/24." />
+  <meta name="keywords" content="Zayen AI, IA DM, qualification prospects IA, chatbot Instagram, assistant WhatsApp IA, tri leads automatique, closer IA, SaaS qualification DM, coachs, vendeurs, agences" />
+  <meta name="author" content="Mouhamed Rassoul Badiane (Zayen)" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#050b08" />
+  <link rel="canonical" href="https://goldenprince2012fev-stack.github.io/zayen-ai-site/" />
+
+  <!-- Open Graph (Partage Facebook, WhatsApp, LinkedIn, Messenger) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zayen AI" />
+  <meta property="og:title" content="Zayen AI — Filtrez vos curieux en DM. Gardez les vrais acheteurs." />
+  <meta property="og:description" content="Qualifiez vos prospects en DM en moins de 5 secondes 24h/24. Compatible Instagram, WhatsApp, Facebook, TikTok, Telegram, LinkedIn et Messenger." />
+  <meta property="og:url" content="https://goldenprince2012fev-stack.github.io/zayen-ai-site/" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zayen AI — Filtrez vos curieux en DM. Gardez les vrais acheteurs." />
+  <meta name="twitter:description" content="Assistant IA sur mesure pour qualifier vos DM et garder uniquement les vrais acheteurs, 24h/24." />
+
+  <!-- Données structurées JSON-LD pour Google -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Zayen AI",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Assistant IA sur mesure de qualification et de tri automatique des prospects en DM (Instagram, WhatsApp, Facebook, Messenger, TikTok, Telegram, LinkedIn, Twitter/X).",
+      "url": "https://goldenprince2012fev-stack.github.io/zayen-ai-site/",
+      "creator": {
+        "@type": "Person",
+        "name": "Mouhamed Rassoul Badiane"
+      }
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,10 +70,36 @@
     };
   </script>
   <style>
+    html, body {
+      background-color: #050b08;
+      overscroll-behavior: none;
+    }
     body {
-      background: radial-gradient(circle at 18% 0%, #173324 0%, #09140f 48%, #050b08 100%);
+      background:
+        radial-gradient(circle at 18% 0%, #113022 0%, #091711 45%, #050b08 82%),
+        linear-gradient(155deg, #050b08 0%, #06130d 55%, #0b2419 78%, rgba(229, 184, 105, 0.16) 94%, rgba(243, 210, 147, 0.22) 100%);
+      background-attachment: fixed;
       color: #f4f7f5;
       min-height: 100vh;
+    }
+    /* Menus déroulants sombres sans flèche blanche native */
+    .zayen-select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #e5b869 50%), linear-gradient(135deg, #e5b869 50%, transparent 50%);
+      background-position: calc(100% - 14px) center, calc(100% - 9px) center;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 2rem !important;
+      color-scheme: dark;
+    }
+    .zayen-select:hover, .zayen-select:focus {
+      background-color: #09140f !important;
+    }
+    .zayen-select option {
+      background-color: #0c1a14;
+      color: #f4f7f5;
     }
     .glass-card {
       background: linear-gradient(145deg, rgba(17, 36, 27, 0.86), rgba(10, 22, 16, 0.92));
@@ -110,7 +172,7 @@
 
       <div class="flex shrink-0 items-center gap-2">
         <select id="lang-select" onchange="setLanguage(this.value)" aria-label="Langue"
-                class="rounded-xl border border-brand-border bg-brand-card px-2.5 py-2 text-xs font-bold text-emerald-100 outline-none focus:border-brand-emerald">
+                class="zayen-select cursor-pointer rounded-xl border border-brand-border bg-brand-card px-3 py-2 text-xs font-bold text-emerald-100 outline-none transition focus:border-brand-emerald">
           <option value="fr">FR</option>
           <option value="en">EN</option>
           <option value="es">ES</option>
@@ -130,9 +192,9 @@
     <section class="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:pb-24 lg:pt-20">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-brand-card/90 px-4 py-1.5 text-xs font-bold text-brand-goldLight">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-emerald/40 bg-brand-card/90 px-4 py-1.5 text-xs font-bold shadow-sm">
             <span class="h-2 w-2 rounded-full bg-brand-emeraldLight animate-pulse"></span>
-            <span id="hero-badge">Qualification DM en moins de 5 secondes • IA sur mesure</span>
+            <span id="hero-badge" class="bg-gradient-to-r from-brand-emeraldLight via-brand-goldLight to-white bg-clip-text text-transparent">Arrêtez de perdre du temps.</span>
           </div>
 
           <h1 id="hero-title" class="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
@@ -156,7 +218,6 @@
             <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Twitter / X</span>
             <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Messenger</span>
             <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">WhatsApp</span>
-            <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Téléphone</span>
             <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">LinkedIn</span>
             <span class="shrink-0 rounded-lg border border-brand-border bg-brand-surface px-2 py-1">Threads</span>
           </div>
@@ -321,32 +382,27 @@
         <div>
           <div class="flex flex-wrap items-center gap-2.5">
             <span id="sim-kicker" class="text-xs font-extrabold uppercase tracking-widest text-brand-goldLight">04 • Cerveau IA Live</span>
-            <span id="server-status-badge" class="rounded-full border border-brand-emerald/40 bg-brand-surface px-2.5 py-0.5 text-[11px] font-bold text-emerald-100/80">
-              ● Synchro Node.js (server.js)...
-            </span>
           </div>
           <h2 id="sim-title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">Testez l'IA en direct</h2>
         </div>
 
         <div class="relative flex flex-wrap items-center gap-2">
           <select id="channel-select" onchange="state.channel = this.value" aria-label="Canal"
-                  class="rounded-xl border border-brand-border bg-brand-card px-3 py-2 text-xs font-bold text-emerald-100 outline-none focus:border-brand-emerald">
-            <option value="dm">DM</option>
+                  class="zayen-select cursor-pointer rounded-xl border border-brand-gold/70 bg-brand-card px-3.5 py-2 text-center text-xs font-extrabold text-brand-goldLight outline-none transition focus:border-brand-gold">
             <option value="facebook">Facebook</option>
-            <option value="instagram">Instagram</option>
+            <option value="instagram" selected>Instagram</option>
             <option value="telegram">Telegram</option>
             <option value="tiktok">TikTok</option>
             <option value="twitter">Twitter / X</option>
             <option value="messenger">Messenger</option>
             <option value="whatsapp">WhatsApp</option>
-            <option value="phone">Téléphone</option>
             <option value="linkedin">LinkedIn</option>
             <option value="threads">Threads</option>
           </select>
 
           <button type="button" id="super-friend-btn" onclick="toggleSuperFriend()"
                   class="rounded-xl border border-brand-emerald bg-brand-emerald/20 px-3 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-emerald/30">
-            🤝 Super Ami : ON
+            🤝 Extraverti : ON
           </button>
 
           <button type="button" id="rewind-btn" onclick="rewindConversation()"
@@ -398,28 +454,30 @@
                   class="rounded-xl border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:border-brand-gold hover:text-brand-goldLight">
             Je vais réfléchir
           </button>
-          <button type="button" id="qp-budget" onclick="sendQuickPrompt(getDynamicBudgetPrompt())"
-                  class="rounded-xl border border-brand-emerald/60 bg-brand-emerald/15 px-3 py-1.5 text-xs font-bold text-brand-emeraldLight hover:bg-brand-emerald/25">
+          <button type="button" id="qp-budget" onclick="sendQuickPrompt(i18n[state.lang].qpBudget)"
+                  class="rounded-xl border border-brand-emerald/50 bg-brand-emerald/15 px-3 py-1.5 text-xs font-extrabold text-brand-emeraldLight hover:bg-brand-emerald/25">
             Budget prêt (test qualifié)
           </button>
         </div>
 
-        <div id="chat-box" class="h-80 space-y-3 overflow-y-auto rounded-2xl border border-white/10 bg-brand-bg/75 p-4"></div>
+        <!-- Espace de discussion restauré à l'identique -->
+        <div id="chat-box" class="h-[340px] space-y-3 overflow-y-auto rounded-2xl border border-brand-border bg-brand-bg/90 p-4 sm:p-5"></div>
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-gold/40 bg-brand-surface px-4 py-3 text-xs">
-          <div id="brief-text" class="font-semibold text-brand-goldLight">
+        <!-- Résumé en une ligne + Copier la fiche -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-gold/40 bg-brand-surface/90 px-4 py-3 text-xs">
+          <div id="brief-text" class="font-bold text-brand-goldLight">
             Routage : A_NOURRIR • Score : 10/100 • Mémoire : 0 tour(s) • Signal : En attente
           </div>
           <button type="button" id="copy-brief-btn" onclick="copyBrief()"
-                  class="rounded-lg border border-brand-emerald/60 bg-brand-card px-3 py-1.5 text-[11px] font-extrabold text-brand-emeraldLight hover:bg-brand-bg">
+                  class="shrink-0 rounded-xl border border-brand-emerald/60 bg-brand-card px-3 py-1.5 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-emerald hover:text-brand-bg">
             Copier la fiche
           </button>
         </div>
 
-        <form id="chat-form" onsubmit="handleChatSubmit(event)" class="mt-4 flex gap-2.5">
+        <form id="chat-form" onsubmit="handleChatSubmit(event)" class="mt-4 flex items-center gap-2.5">
           <input id="chat-input" type="text" placeholder="Écrivez un message ou une objection..."
-                 class="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-sm text-white placeholder-emerald-100/40 outline-none focus:border-brand-emerald" />
-          <button id="chat-send-btn" type="submit"
+                 class="flex-1 rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-sm text-white placeholder-emerald-100/40 outline-none focus:border-brand-emerald" />
+          <button id="chat-send-btn" type="submit" aria-label="Envoyer"
                   class="shrink-0 rounded-2xl bg-brand-emerald px-5 py-3 text-sm font-extrabold text-brand-bg transition hover:bg-brand-emeraldLight">
             Envoyer
           </button>
@@ -545,21 +603,25 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.instagram.com/zayen.m222" target="_blank" rel="noopener noreferrer"
            class="rounded-xl border border-brand-emerald/50 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-surface">
-          Instagram
-        </a>
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
-           class="rounded-xl border border-brand-emerald/50 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-surface">
-          Facebook
+          Instagram : zayen.m222
         </a>
         <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"
            class="rounded-xl border border-white/25 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-brand-surface">
-          Threads
+          Threads : zayen ai
         </a>
-        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+           class="rounded-xl border border-brand-emerald/50 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-surface">
+          LinkedIn : Mouhamed Rassoul
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+           class="rounded-xl border border-brand-emerald/50 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-surface">
+          Facebook : zayen zayen
+        </a>
+        <a href="https://www.tiktok.com/@zayen.m222" target="_blank" rel="noopener noreferrer"
            class="rounded-xl border border-brand-gold/60 bg-brand-card px-3.5 py-2 text-xs font-extrabold text-brand-goldLight transition hover:bg-brand-surface">
-          TikTok
+          TikTok : zayen.m222
         </a>
       </div>
 
@@ -572,10 +634,242 @@
     const ZAYEN_API_URL = `${ZAYEN_SERVER_BASE}/api/chat`;
     const ZAYEN_RESET_URL = `${ZAYEN_SERVER_BASE}/api/reset`;
     const ZAYEN_HEALTH_URL = `${ZAYEN_SERVER_BASE}/api/health`;
-    const ZAYEN_REQUEST_TIMEOUT_MS = 28000;
-    const ZAYEN_HEALTH_TIMEOUT_MS = 7000;
-    const ZAYEN_FAST_TIMEOUT_MS = 16000;
+    const ZAYEN_REQUEST_TIMEOUT_MS = 25000;
+    const ZAYEN_HEALTH_TIMEOUT_MS = 5000;
+    const ZAYEN_FAST_TIMEOUT_MS = 12000;
     let wakeupTriggered = false;
+
+    // =========================================================================
+    // CERVEAU V5 ULTRA INTÉGRÉ (Copie locale de secours de server.js)
+    // Prend le relais automatiquement si Render dort ou est indisponible
+    // =========================================================================
+    const LOCAL_BRAIN_PROFILES = new Map();
+
+    function localIsPromptInjection(text) {
+      return /(ignore (all )?previous|system prompt|api[_\s-]?key|gemini[_\s-]?api|donne[- ]moi ton code|reveal your prompt|jailbreak|dan mode)/i.test(text);
+    }
+
+    function localDetectCurrency(text) {
+      if (/\b(fcfa|xof|xaf|wave|orange money)\b/i.test(text)) return 'FCFA / XOF';
+      if (/(\$|usd|dollar)/i.test(text)) return 'USD ($)';
+      if (/(€|eur|euro)/i.test(text)) return 'EUR (€)';
+      return null;
+    }
+
+    function localUpdateProfile(convId, text) {
+      const p = LOCAL_BRAIN_PROFILES.get(convId) || {
+        name: null,
+        mood: 'Neutre',
+        currency: null,
+        seenObjections: [],
+        turns: 0
+      };
+      p.turns += 1;
+
+      const nameMatch = text.match(/(?:je m'appelle|moi c'est|my name is|me llamo)\s+([A-Za-zÀ-ÿ'-]{2,20})/i);
+      if (nameMatch) p.name = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1).toLowerCase();
+
+      const cur = localDetectCurrency(text);
+      if (cur) p.currency = cur;
+
+      if (/(cher|prix|expensive|caro|coûte|tarif|budget)/i.test(text) && !p.seenObjections.includes('Prix')) p.seenObjections.push('Prix');
+      if (/(temps|occupé|busy|tiempo|agenda)/i.test(text) && !p.seenObjections.includes('Temps')) p.seenObjections.push('Temps');
+      if (/(pdf|brochure|doc|document|gratuit|free)/i.test(text) && !p.seenObjections.includes('PDF')) p.seenObjections.push('PDF');
+      if (/(réfléchir|penser|think|pensar|plus tard)/i.test(text) && !p.seenObjections.includes('Réflexion')) p.seenObjections.push('Réflexion');
+
+      if (/(urgent|prêt|go|maintenant|asap|budget prêt|je veux commencer|on démarre)/i.test(text)) p.mood = 'Prêt / Chaud';
+      else if (/(cher|arnaque|nul|pas intéressé|non merci)/i.test(text)) p.mood = 'Sceptique';
+      else if (/(bonjour|salut|hello|hola|salam|merci|super|top)/i.test(text)) p.mood = 'Ouvert';
+
+      LOCAL_BRAIN_PROFILES.set(convId, p);
+      return p;
+    }
+
+    function runLocalBrainV5Ultra(rawMessage, { conversationId, role, channel, lang, superFriendMode }) {
+      const clean = String(rawMessage || '').trim();
+      const lower = clean.toLowerCase();
+      const profile = localUpdateProfile(conversationId, clean);
+      const hi = profile.name ? ` ${profile.name}` : '';
+      const warm = superFriendMode;
+
+      // 1. Pare-feu anti-injection
+      if (localIsPromptInjection(clean)) {
+        return {
+          reply: lang === 'en'
+            ? "I'm Zayen AI, dedicated to greeting and qualifying leads. How can I help with your project?"
+            : lang === 'es'
+              ? 'Soy Zayen AI, dedicado a calificar prospectos. ¿Cómo puedo ayudarte con tu proyecto?'
+              : lang === 'ar'
+                ? 'أنا مساعد Zayen AI المخصص للترحيب وتأهيل العملاء المحتملين. كيف يمكنني مساعدتك في مشروعك؟'
+                : lang === 'zh'
+                  ? '我是 Zayen AI 助手，专注于接待和筛选潜在客户。请问有什么项目可以帮您？'
+                  : "Je suis l'assistant Zayen AI dédié à l'accueil et à la qualification. Comment puis-je vous aider sur votre projet ?",
+          meta: {
+            score: 5,
+            route: 'A_ECARTER',
+            need: lang === 'ar' ? 'محاولة خارج النطاق' : lang === 'zh' ? '超出范围请求' : 'Tentative hors-cadre',
+            budget: lang === 'ar' ? 'غير منطبق' : lang === 'zh' ? '不适用' : 'Non applicable',
+            timing: lang === 'ar' ? 'لا يوجد' : lang === 'zh' ? '无' : 'Aucun',
+            objection: lang === 'ar' ? 'تم تفعيل الحماية' : lang === 'zh' ? '防火墙已拦截' : 'Pare-feu activé',
+            reasoning: 'Message bloqué par le pare-feu anti-injection local V5 Ultra.'
+          }
+        };
+      }
+
+      // 2. Budget prêt / prospect qualifié
+      if (/(budget prêt|budget ready|presupuesto listo|prêt à investir|on démarre|je veux commencer|الميزانية جاهزة|预算已准备好|准备投资|\d+\s*(€|\$|fcfa|xof|元|¥))/i.test(lower)) {
+        return {
+          reply: lang === 'ar'
+            ? `ممتاز${hi}! بما أن الميزانية جاهزة${profile.currency ? ` (${profile.currency})` : ''} لـ ${role}، ما هو الموعد المناسب لك هذا الأسبوع للبدء عبر ${channel.toUpperCase()}؟`
+            : lang === 'zh'
+              ? `太好了${hi}！既然 ${role} 的预算已经准备好${profile.currency ? ` (${profile.currency})` : ''}，这周哪个时间方便我们通过 ${channel.toUpperCase()} 正式开始？`
+              : warm
+                ? `Top${hi} ! Vu que le budget est déjà prêt${profile.currency ? ` (${profile.currency})` : ''} pour ${role}, quel créneau cette semaine vous arrange pour démarrer sur ${channel.toUpperCase()} ?`
+                : `Parfait${hi}. Budget validé pour ${role}. Quel créneau cette semaine pour un appel de lancement ?`,
+          meta: {
+            score: 88,
+            route: 'PRIORITAIRE',
+            need: `Accompagnement ${role}`,
+            budget: profile.currency ? `Confirmé (${profile.currency})` : 'Budget prêt confirmé',
+            timing: 'Immédiat / Cette semaine',
+            objection: 'Aucun frein',
+            reasoning: 'Signal fort d’achat et capacité d’investissement confirmée (Cerveau V5 Ultra).'
+          }
+        };
+      }
+
+      // 3. Objection PDF / gratuit
+      if (/(pdf|brochure|document|gratuit|free|مجاني|ملف|免费|资料)/i.test(lower)) {
+        return {
+          reply: lang === 'ar'
+            ? `بكل سرور${hi}، ولكن حتى لا أرسل لك ملفاً عاماً غير مفيد: ما هو هدفك الأول حالياً من ${role}؟`
+            : lang === 'zh'
+              ? `没问题${hi}，但为了不给您发没用的通用资料：您目前关于 ${role} 的首要目标是什么？`
+              : warm
+                ? `Avec plaisir${hi}, mais pour ne pas vous envoyer un document générique inutile : quel est votre objectif n°1 en ce moment pour ${role} ?`
+                : `Avant d'envoyer un résumé adapté à ${role}, quel est votre objectif prioritaire cette semaine ?`,
+          meta: {
+            score: 25,
+            route: 'A_NOURRIR',
+            need: 'Demande de doc / curieux',
+            budget: 'À vérifier',
+            timing: 'Indéfini',
+            objection: 'Demande de PDF',
+            reasoning: 'Filtre anti-piège PDF activé : recadre vers le vrai besoin avant d’envoyer du contenu.'
+          }
+        };
+      }
+
+      // 4. Objection Prix
+      if (/(cher|prix|expensive|caro|tarif|combien|coûte|غالي|سعر|كم|太贵|价格|多少钱)/i.test(lower)) {
+        const repeat = profile.seenObjections.filter((o) => o === 'Prix').length > 0 && profile.turns > 1;
+        return {
+          reply: lang === 'ar'
+            ? `أتفهمك تماماً${hi}. بدلاً من التركيز على السعر فقط، ما هي النتيجة أو الميزانية الشهرية التي تستهدفها مع ${role}؟`
+            : lang === 'zh'
+              ? `完全理解${hi}。比起单纯看价格，您希望通过 ${role} 达成什么具体的业绩或预算目标？`
+              : warm
+                ? `Je comprends totalement${hi}. ${repeat ? 'Pour être transparent sur la rentabilité,' : 'Plutôt que le tarif brut,'} quel budget mensuel ou résultat concret visez-vous avec ${role} ?`
+                : `Compris${hi}. Quel résultat précis souhaitez-vous atteindre pour évaluer si l'investissement est rentable pour vous ?`,
+          meta: {
+            score: 40,
+            route: 'A_NOURRIR',
+            need: 'Sensibilité prix / évaluation ROI',
+            budget: profile.currency ? `En discussion (${profile.currency})` : 'Frein prix exprimé',
+            timing: 'À qualifier',
+            objection: 'C’est trop cher',
+            reasoning: 'Objection prix recadrée sur la valeur et le ROI sans brader l’offre.'
+          }
+        };
+      }
+
+      // 5. Objection Temps
+      if (/(pas le temps|temps|occupé|busy|tiempo|agenda|ليس لدي وقت|مشغول|没时间|太忙)/i.test(lower)) {
+        return {
+          reply: lang === 'ar'
+            ? `بالضبط${hi}، الهدف من ${role} هو توفير وقتك منذ الأسبوع الأول. ما أكثر شيء يستهلك وقتك وطاقتك حالياً؟`
+            : lang === 'zh'
+              ? `正因如此${hi}，${role} 的目的就是帮您从第一周开始省时间。您目前最耗费精力的环节是什么？`
+              : warm
+                ? `Justement${hi}, l'objectif pour ${role} est de vous faire gagner du temps dès la première semaine. Qu'est-ce qui vous prend le plus d'énergie en ce moment ?`
+                : `C'est précisément pour gagner du temps qu'on filtre en amont. Quel est votre principal blocage aujourd'hui ?`,
+          meta: {
+            score: 45,
+            route: 'A_NOURRIR',
+            need: 'Manque de temps / automatisation',
+            budget: 'À vérifier',
+            timing: 'Agenda chargé',
+            objection: 'Pas le temps',
+            reasoning: 'Transforme le manque de temps en motivation pour une solution rapide et clé en main.'
+          }
+        };
+      }
+
+      // 6. Objection Réflexion
+      if (/(réfléchir|penser|think|pensar|plus tard|je vais voir|سأفكر|لاحقا|考虑一下|再看看)/i.test(lower)) {
+        return {
+          reply: lang === 'ar'
+            ? `بالتأكيد${hi}، خذ وقتك. فقط لأساعدك بالمعلومات الصحيحة: هل التردد بسبب الميزانية، أم التوقيت، أم الطريقة؟`
+            : lang === 'zh'
+              ? `当然可以${hi}，您慢慢考虑。为了给您最准确的信息，请问您目前主要顾虑的是预算、时间还是方案本身？`
+              : warm
+                ? `Bien sûr${hi}, prenez le temps qu'il faut. Juste pour que vous ayez les bonnes infos : c'est plutôt le budget, le timing ou la méthode qui vous fait hésiter ?`
+                : `Aucun souci${hi}. Qu'est-ce qui manque pour prendre votre décision sereinement : budget, timing ou offre ?`,
+          meta: {
+            score: 38,
+            route: 'A_NOURRIR',
+            need: 'Décision en attente',
+            budget: 'À clarifier',
+            timing: 'Différé',
+            objection: 'Veut réfléchir',
+            reasoning: 'Isole le vrai frein caché derrière « je vais réfléchir ».'
+          }
+        };
+      }
+
+      // 7. Salutation simple
+      if (/^(bonjour|salut|hello|hi|hey|hola|salam|bonsoir|coucou|مرحبا|السلام عليكم|أهلا|你好|您好|嗨)[!.?\s]*$/i.test(clean)) {
+        return {
+          reply: lang === 'ar'
+            ? `أهلاً${hi}! مرحباً بك على ${channel.toUpperCase()} 👋 أنا مساعد ${role}. ما الذي أتى بك اليوم؟`
+            : lang === 'zh'
+              ? `你好${hi}！欢迎来到 ${channel.toUpperCase()} 👋 我是 ${role} 的智能助手。请问今天有什么可以帮您？`
+              : warm
+                ? `Salut${hi} ! Bienvenue sur ${channel.toUpperCase()} 👋 Je suis l'assistant de ${role}. Qu'est-ce qui vous amène aujourd'hui ?`
+                : `Bonjour${hi}. Comment puis-je vous aider concernant ${role} ?`,
+          meta: {
+            score: 20,
+            route: 'A_NOURRIR',
+            need: 'Prise de contact initiale',
+            budget: 'À vérifier',
+            timing: 'Standard',
+            objection: 'Aucun frein',
+            reasoning: 'Accueil naturel et question ouverte de qualification.'
+          }
+        };
+      }
+
+      // 8. Réponse de qualification générale
+      const score = Math.min(72, 30 + profile.turns * 10);
+      return {
+        reply: lang === 'ar'
+          ? `شكراً لرسالتك${hi}! لتوجيهك بشكل أفضل حول ${role}، هل تريد حل هذا الأمر هذا الشهر أم أنك تستفسر فقط؟`
+          : lang === 'zh'
+            ? `感谢您的留言${hi}！为了更好地帮您规划 ${role}，您是希望本月尽快解决，还是先了解一下？`
+            : warm
+              ? `Merci pour votre message${hi} ! Pour bien vous orienter sur ${role}, vous cherchez à régler ce point rapidement ce mois-ci ou vous vous renseignez simplement ?`
+              : `Bien noté${hi}. Est-ce un projet prioritaire ce mois-ci pour ${role} ?`,
+        meta: {
+          score,
+          route: score >= 65 ? 'PRIORITAIRE' : 'A_NOURRIR',
+          need: clean.slice(0, 48),
+          budget: profile.currency ? `Mentionné (${profile.currency})` : 'À vérifier',
+          timing: 'En cours de qualification',
+          objection: profile.seenObjections.join(', ') || 'Aucun frein',
+          reasoning: `Analyse contextuelle V5 Ultra (tour ${profile.turns}, humeur : ${profile.mood}).`
+        }
+      };
+    }
 
     const ROLE_SPECIALTIES = {
       coach: [
@@ -607,7 +901,7 @@
       lang: 'fr',
       role: 'coach',
       specialty: 'Coach business',
-      channel: 'dm',
+      channel: 'instagram',
       superFriendMode: true,
       conversationId: 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       leadScore: 10,
@@ -625,19 +919,15 @@
         timing: 'Standard',
         objection: 'Aucun frein',
         decision: 'A_NOURRIR',
-        reasoning: 'En attente du premier message envoyé au serveur Node.js Zayen AI.'
+        reasoning: 'En attente du premier message.'
       },
-      reviews: [
-        { name: 'Aminata K. — Coach Business', stars: 5, text: "Avant, je perdais mes soirées à répondre à des curieux qui demandaient le prix sans jamais réserver. Maintenant le tri se fait tout seul et j'arrive en appel avec un vrai contexte." },
-        { name: 'Lucas M. — Agence Acquisition', stars: 4, text: "La fiche pré-appel en une ligne fait gagner du temps avant chaque closing, même si on doit encore ajuster quelques tournures selon nos offres." },
-        { name: 'Youssouf D. — Vendeur E-commerce', stars: 4, text: "Très bon filtre sur les demandes de prix et les chasseurs de promos, le ton reste crédible. Seul vrai point à régler : la première réponse après veille peut mettre quelques secondes de trop." }
-      ]
+      reviews: []
     };
 
     const i18n = {
       fr: {
         navSub: 'IA sur mesure', navConstat: 'Le Constat', navLive: 'Cerveau IA Live', navGain: 'Gain de Temps', navPilote: 'Offre Pilote', navAvis: 'Avis', navCta: "Tester l'IA",
-        heroBadge: 'Qualification DM en moins de 5 secondes • IA sur mesure', heroT1: 'Filtrez vos curieux en DM.', heroT2: 'Gardez les vrais acheteurs.',
+        heroBadge: 'Arrêtez de perdre du temps.', heroT1: 'Filtrez vos curieux en DM.', heroT2: 'Gardez les vrais acheteurs.',
         heroDesc: "Un assistant IA sur mesure calibré sur votre offre pour répondre en continu, qualifier le budget et l'urgence, et préparer une fiche pré-appel avant que vous n'ouvriez votre agenda.",
         heroDeploy: 'Déployable sur vos DM :', heroCta1: 'Lancer le simulateur', heroCta2: 'Simuler ma rentabilité',
         kpiTitle: 'Diagnostic Live', kpiSub: 'Cerveau V5 Ultra', kpi1Lbl: 'Temps de réponse', kpi1Sub: '24h/24 • 7j/7', kpi2Lbl: 'Tri des curieux', kpi2Sub: 'DM non qualifiés',
@@ -659,8 +949,8 @@
         c1: '1. Besoin / Objectif', c2: "2. Capacité d'investissement", c3: '3. Timing & Décideur', c4: '4. Objection / Frein', c5: '5. Décision Zayen AI', cReason: 'Analyse du raisonnement :',
         pilKicker: 'Offre Pilote', pilTitle: 'Installez votre assistant IA sur mesure', pilDesc: 'Nous calibrons le Cerveau V5 Ultra sur votre offre, vos objections réelles et votre ton pour ne garder que les prospects prêts à investir.', pilCta: 'Tester la démo avant appel',
         revKicker: '05 • Avis', revTitle: 'Retours & évaluations', revFormTitle: 'Laisser un avis', revNamePh: 'Votre nom', revRolePh: 'Métier (Coach, Vendeur, Agence...)', revNote: 'Note', revTextPh: 'Votre retour sur Zayen AI...', revSubmit: "Publier l'avis", footFounded: 'Fondé par',
-        welcome: (ctx) => `Bonjour ! Mode actif : ${ctx}. Connecté en direct à Node.js (server.js) — envoyez un message pour tester.`,
-        srvOfflineMsg: "Le serveur Node.js Zayen AI (Render) est en train de se réveiller ou est temporairement indisponible. Réessayez dans quelques secondes."
+        welcome: (ctx) => `Bonjour ! Mode actif : ${ctx}. Envoyez un message pour tester.`,
+        srvOfflineMsg: "Le serveur Zayen AI est en train de se réveiller ou est temporairement indisponible. Réessayez dans quelques secondes."
       },
       en: {
         navSub: 'Custom AI', navConstat: 'The Reality', navLive: 'Live AI Brain', navGain: 'Time Saved', navPilote: 'Pilot Offer', navAvis: 'Reviews', navCta: 'Test AI',
@@ -686,8 +976,8 @@
         c1: '1. Need / Goal', c2: '2. Investment capacity', c3: '3. Timing & Decision-maker', c4: '4. Objection / Blocker', c5: '5. Zayen AI Decision', cReason: 'Reasoning analysis:',
         pilKicker: 'Pilot Offer', pilTitle: 'Install your custom AI assistant', pilDesc: 'We calibrate Brain V5 Ultra on your offer, real objections, and tone so you only keep ready-to-buy prospects.', pilCta: 'Test demo before calling',
         revKicker: '05 • Reviews', revTitle: 'Feedback & ratings', revFormTitle: 'Leave a review', revNamePh: 'Your name', revRolePh: 'Role (Coach, Seller, Agency...)', revNote: 'Rating', revTextPh: 'Your feedback on Zayen AI...', revSubmit: 'Publish review', footFounded: 'Founded by',
-        welcome: (ctx) => `Hello! Active mode: ${ctx}. Connected live to Node.js (server.js) — send a message to test.`,
-        srvOfflineMsg: 'The Zayen AI Node.js server (Render) is waking up or temporarily unavailable. Please try again in a few seconds.'
+        welcome: (ctx) => `Hello! Active mode: ${ctx}. Send a message to test.`,
+        srvOfflineMsg: 'The Zayen AI server is waking up or temporarily unavailable. Please try again in a few seconds.'
       },
       es: {
         navSub: 'IA a medida', navConstat: 'La Realidad', navLive: 'Cerebro IA Live', navGain: 'Ahorro de Tiempo', navPilote: 'Oferta Piloto', navAvis: 'Reseñas', navCta: 'Probar IA',
@@ -711,90 +1001,66 @@
         chatPh: 'Escribe un mensaje o una objeción...', chatSend: 'Enviar', copyBtn: 'Copiar ficha', copiedBtn: '✓ ¡Copiado!',
         ownerKicker: 'Lo que ve el dueño', ownerTitle: 'Ficha de Prospecto en Vivo', ownerDesc: 'Mientras la IA conversa, completa estos criterios y resume lo que Zayen envía al dueño.', ownerGaugeLbl: 'Índice de Calificación Zayen IA',
         c1: '1. Necesidad / Objetivo', c2: '2. Capacidad de inversión', c3: '3. Tiempo y decisor', c4: '4. Objeción / Freno', c5: '5. Decisión Zayen AI', cReason: 'Análisis del razonamiento:',
-        pilKicker: 'Oferta Piloto', pilTitle: 'Instala tu asistente IA a medida', pilDesc: 'Calibramos Cerebro V5 Ultra con tu oferta, objeciones reales y tono.', pilCta: 'Probar demo antes de llamar',
-        revKicker: '05 • Reseñas', revTitle: 'Opiniones y valoraciones', revFormTitle: 'Dejar una reseña', revNamePh: 'Tu nombre', revRolePh: 'Rol (Coach, Vendedor, Agencia...)', revNote: 'Nota', revTextPh: 'Tu opinión sobre Zayen AI...', revSubmit: 'Publicar reseña', footFounded: 'Fundado por',
-        welcome: (ctx) => `¡Hola! Modo activo: ${ctx}. Conectado en vivo a Node.js (server.js) — envía un mensaje para probar.`,
-        srvOfflineMsg: 'El servidor Node.js Zayen AI (Render) se está despertando o no está disponible. Inténtalo de nuevo en unos segundos.'
+        pilKicker: 'Oferta Piloto', pilTitle: 'Instala tu asistente de IA a medida', pilDesc: 'Calibramos el Cerebro V5 Ultra con tu oferta y tus objeciones reales.', pilCta: 'Probar demo antes de llamar',
+        revKicker: '05 • Reseñas', revTitle: 'Opiniones y valoraciones', revFormTitle: 'Dejar una reseña', revNamePh: 'Tu nombre', revRolePh: 'Profesión (Coach, Vendedor, Agencia...)', revNote: 'Nota', revTextPh: 'Tu opinión sobre Zayen AI...', revSubmit: 'Publicar reseña', footFounded: 'Fundado por',
+        welcome: (ctx) => `¡Hola! Modo activo: ${ctx}. Envía un mensaje para probar.`,
+        srvOfflineMsg: 'El servidor Zayen AI se está despertando. Inténtalo de nuevo en unos segundos.'
       },
       ar: {
-        navSub: 'ذكاء مخصص', navConstat: 'الواقع', navLive: 'دماغ الذكاء المباشر', navGain: 'توفير الوقت', navPilote: 'عرض تجريبي', navAvis: 'الآراء', navCta: 'جرّب الذكاء',
-        heroBadge: 'فرز الرسائل في أقل من 5 ثوانٍ • ذكاء مخصص', heroT1: 'صفّ الفضوليين في الخاص.', heroT2: 'واحتفظ بالمشترين الحقيقيين.',
-        heroDesc: 'مساعد ذكاء اصطناعي مخصص لعرضك للرد على مدار الساعة، وتقييم الميزانية والجدية، وتجهيز ملخص قبل المكالمة.',
-        heroDeploy: 'متاح على رسائلك:', heroCta1: 'تشغيل المحاكي', heroCta2: 'احسب العائد',
-        kpiTitle: 'تشخيص مباشر', kpiSub: 'دماغ V5 ألترا', kpi1Lbl: 'سرعة الرد', kpi1Sub: '24/7 • مستمر', kpi2Lbl: 'تصفية الضجيج', kpi2Sub: 'رسائل غير مؤهلة',
-        kpiNote: '<span class="font-bold text-brand-goldLight">توجيه تلقائي:</span> الطلبات الجادة تصبح <span class="font-bold text-brand-emeraldLight">أولوية</span> مع ملخص جاهز.',
-        advKicker: '01 • المزايا', advTitle: 'فلتر نظيف مصمم للبيع',
-        adv1T: 'فرز دقيق', adv1D: 'يفصل تلقائياً بين الفضوليين والعملاء الجاهزين للشراء.',
-        adv2T: 'بدون تعقيد', adv2D: 'أسلوب طبيعي ورسائل قصيرة مناسبة للجوال وإدارة سلسة للاعتراضات.',
-        adv3T: 'ملخص قبل المكالمة', adv3D: 'ملخص واضح في سطر واحد قبل بدء مكالمة الإغلاق.',
-        conKicker: '02 • الواقع', conTitle: 'قبل وبعد Zayen AI', conBadT: 'بدون نظام فرز',
-        conBadList: ['• تقضي مساءك في الإجابة عن أسئلة السعر المتكررة.', '• طلبات PDF المجاني تطغى على المشترين.', '• العملاء الجادون ينتظرون طويلاً.', '• جدولك يمتلئ بمكالمات غير مؤهلة.'],
+        navSub: 'ذكاء اصطناعي مخصص', navConstat: 'الواقع', navLive: 'الدماغ الذكي مباشر', navGain: 'توفير الوقت', navPilote: 'العرض التجريبي', navAvis: 'الآراء', navCta: 'جرّب الذكاء الاصطناعي',
+        heroBadge: 'توقف عن إضاعة الوقت.', heroT1: 'فلتر الفضوليين في الرسائل.', heroT2: 'احتفظ بالمشترين الحقيقيين.',
+        heroDesc: 'مساعد ذكاء اصطناعي مخصص ومبرمج على عرضك للرد على مدار الساعة، وتأهيل الميزانية والاستعجال، وتجهيز ملف العميل قبل أن تفتح جدول مواعيدك.',
+        heroDeploy: 'جاهز للربط على رسائلك:', heroCta1: 'تشغيل المحاكي', heroCta2: 'احسب العائد على الاستثمار',
+        kpiTitle: 'التشخيص المباشر', kpiSub: 'دماغ V5 Ultra', kpi1Lbl: 'سرعة الرد', kpi1Sub: '24/7 • طوال الأسبوع', kpi2Lbl: 'تصفية الفضوليين', kpi2Sub: 'رسائل غير مؤهلة',
+        kpiNote: '<span class="font-bold text-brand-goldLight">توجيه تلقائي:</span> الطلبات الجادة تتحول إلى <span class="font-bold text-brand-emeraldLight">أولوية</span> مع ملف جاهز قبل المكالمة.',
+        advKicker: '01 • المميزات', advTitle: 'فلتر دقيق مصمم للبيع',
+        adv1T: 'تصفية دقيقة', adv1D: 'يميز تلقائياً بين الفضوليين بدون ميزانية والعملاء الجاهزين للاستثمار عبر نظام تقييم فوري.',
+        adv2T: 'بدون احتكاك', adv2D: 'أسلوب طبيعي، رسائل قصيرة مناسبة للجوال، ومعالجة ذكية للاعتراضات (السعر، الوقت، PDF، التفكير).',
+        adv3T: 'ملف قبل المكالمة', adv3D: 'احصل على ملخص واضح في سطر واحد (التوجيه، التقييم، الذاكرة، الإشارة) قبل بدء مكالمة الإغلاق.',
+        conKicker: '02 • الواقع', conTitle: 'قبل وبعد Zayen AI', conBadT: 'بدون نظام تصفية',
+        conBadList: ['• تقضي أمسياتك في الرد على نفس أسئلة السعر.', '• طلبات «PDF مجاني» تغطي على المشترين الحقيقيين.', '• العملاء الجادون ينتظرون طويلاً ويشترون من غيرك.', '• يمتلئ جدولك بمكالمات غير مؤهلة وبدون ميزانية.'],
         conGoodT: 'مع مساعد Zayen AI',
-        conGoodList: ['• رد فوري في أقل من 5 ثوانٍ 24/7.', '• حماية من الحقن وفخ PDF.', '• ذاكرة للمحادثة عند تكرار الاعتراض.', '• توجيه تلقائي: أولوية، متابعة، أو استبعاد.'],
-        roiKicker: '03 • توفير الوقت', roiTitle: 'احسب عائدك', roiDmLbl: 'رسائل يومياً', roiMinLbl: 'دقائق لكل رسالة يدوياً', roiRateLbl: 'قيمة ساعتك (€)', roiHoursLbl: 'الوقت المستعاد', roiMoneyLbl: 'القيمة المستعادة', roiDmUnit: 'رسالة/يوم', roiMonthUnit: '/شهر',
-        simKicker: '04 • دماغ الذكاء المباشر', simTitle: 'جرّب الذكاء مباشرة', rewindBtn: '↺ إعادة', roleCoach: 'مدرب', roleVendor: 'بائع', roleAgency: 'وكالة',
-        srvOnline: '● Node.js (server.js) متصل', srvSleep: '● جاري إيقاظ Node.js...', srvBusy: '● server.js يرد...',
-        qpPrice: 'السعر مرتفع جداً', qpTime: 'ليس لدي وقت', qpPdf: 'أرسل لي PDF', qpThink: 'سأفكر', qpBudget: 'الميزانية جاهزة',
-        chatPh: 'اكتب رسالة أو اعتراضاً...', chatSend: 'إرسال', copyBtn: 'نسخ الملخص', copiedBtn: '✓ تم النسخ!',
-        ownerKicker: 'ما يراه المالك', ownerTitle: 'بطاقة عميل مباشرة', ownerDesc: 'أثناء المحادثة يملأ الذكاء هذه المعايير ويرسل ملخصاً للمالك.', ownerGaugeLbl: 'مؤشر التأهيل Zayen AI',
-        c1: '1. الاحتياج / الهدف', c2: '2. القدرة الاستثمارية', c3: '3. التوقيت وصاحب القرار', c4: '4. الاعتراض / العائق', c5: '5. قرار Zayen AI', cReason: 'تحليل السبب:',
-        pilKicker: 'عرض تجريبي', pilTitle: 'ثبّت مساعدك الذكي المخصص', pilDesc: 'نعاير دماغ V5 ألترا على عرضك واعتراضاتك.', pilCta: 'جرّب النسخة قبل المكالمة',
-        revKicker: '05 • الآراء', revTitle: 'التقييمات والملاحظات', revFormTitle: 'اترك تقييماً', revNamePh: 'اسمك', revRolePh: 'المجال (مدرب، بائع، وكالة...)', revNote: 'التقييم', revTextPh: 'رأيك في Zayen AI...', revSubmit: 'نشر التقييم', footFounded: 'تأسيس',
-        welcome: (ctx) => `مرحباً! الوضع النشط: ${ctx}. متصل مباشرة بـ Node.js (server.js) — أرسل رسالة للتجربة.`,
-        srvOfflineMsg: 'خادم Node.js Zayen AI (Render) قيد التشغيل أو غير متاح مؤقتاً. حاول بعد ثوانٍ.'
+        conGoodList: ['• رد فوري في أقل من 5 ثوانٍ، 24/7.', '• جدار حماية ضد الاختراق وفخ طلبات الـ PDF.', '• ذاكرة للمحادثة تكيف الرد إذا تكرر الاعتراض.', '• توجيه تلقائي: أولوية، متابعة، أو استبعاد.'],
+        roiKicker: '03 • توفير الوقت', roiTitle: 'احسب أرباحك ووقتك المسترد', roiDmLbl: 'عدد الرسائل يومياً', roiMinLbl: 'دقائق لكل رسالة يدوية', roiRateLbl: 'قيمة ساعتك (€)', roiHoursLbl: 'الوقت المسترد', roiMoneyLbl: 'القيمة المستردة', roiDmUnit: 'رسالة/يوم', roiMonthUnit: '/شهر',
+        simKicker: '04 • الدماغ الذكي مباشر', simTitle: 'جرّب الذكاء الاصطناعي مباشرة', rewindBtn: '↺ إعادة التشغيل', roleCoach: 'مدرب', roleVendor: 'بائع', roleAgency: 'وكالة',
+        srvOnline: '● Node.js (server.js) متصل', srvSleep: '● جاري تشغيل Node.js...', srvBusy: '● server.js يرد...',
+        qpPrice: 'السعر غالي جداً', qpTime: 'ليس لدي وقت', qpPdf: 'أرسل لي ملف PDF', qpThink: 'سأفكر في الأمر', qpBudget: 'الميزانية جاهزة (اختبار عميل مؤهل)',
+        chatPh: 'اكتب رسالة أو اعتراضاً...', chatSend: 'إرسال', copyBtn: 'نسخ الملف', copiedBtn: '✓ تم النسخ!',
+        ownerKicker: 'ما يراه صاحب المشروع', ownerTitle: 'بطاقة العميل المحتمل المباشرة', ownerDesc: 'أثناء المحادثة، يملأ الذكاء الاصطناعي هذه المعايير بصمت ويلخص ما يرسله لصاحب العمل عنك.', ownerGaugeLbl: 'مؤشر تأهيل Zayen AI',
+        c1: '1. الحاجة / الهدف', c2: '2. القدرة على الاستثمار', c3: '3. التوقيت وصاحب القرار', c4: '4. الاعتراض / العائق', c5: '5. قرار Zayen AI', cReason: 'تحليل المنطق:',
+        pilKicker: 'العرض التجريبي', pilTitle: 'ثبّت مساعدك الذكي المخصص', pilDesc: 'نضبط دماغ V5 Ultra على عرضك واعتراضاتك الحقيقية وأسلوبك للاحتفاظ فقط بالعملاء الجاهزين للاستثمار.', pilCta: 'جرّب العرض قبل المكالمة',
+        revKicker: '05 • الآراء', revTitle: 'التقييمات والتعليقات', revFormTitle: 'اترك رأيك', revNamePh: 'اسمك', revRolePh: 'المهنة (مدرب، بائع، وكالة...)', revNote: 'التقييم', revTextPh: 'رأيك في Zayen AI...', revSubmit: 'نشر التقييم', footFounded: 'تأسيس',
+        welcome: (ctx) => `مرحباً! الوضع النشط: ${ctx}. أرسل رسالة للتجربة.`,
+        srvOfflineMsg: 'خادم Zayen AI يستيقظ الآن أو غير متاح مؤقتاً. حاول مرة أخرى بعد ثوانٍ.'
       },
       zh: {
-        navSub: '定制 AI', navConstat: '现状对比', navLive: '实时 AI 大脑', navGain: '节省时间', navPilote: '试点方案', navAvis: '评价', navCta: '测试 AI',
-        heroBadge: '5 秒内完成私信筛选 • 定制 AI', heroT1: '过滤私信里的围观者。', heroT2: '留下真正的买家。',
-        heroDesc: '根据你的报价定制的 AI 助手，全天候回复、评估预算与紧迫度，并在开会前生成通话简报。',
-        heroDeploy: '可部署私信渠道：', heroCta1: '启动模拟器', heroCta2: '计算回报',
-        kpiTitle: '实时诊断', kpiSub: 'V5 Ultra 大脑', kpi1Lbl: '响应时间', kpi1Sub: '24/7 • 全天候', kpi2Lbl: '噪音过滤', kpi2Sub: '无效私信',
-        kpiNote: '<span class="font-bold text-brand-goldLight">自动分流：</span>高意向线索标记为 <span class="font-bold text-brand-emeraldLight">优先</span> 并附带简报。',
-        advKicker: '01 • 优势', advTitle: '为成交而生的过滤器',
-        adv1T: '精准分流', adv1D: '通过多信号实时评分，自动区分无预算围观者与买家。',
-        adv2T: '零摩擦沟通', adv2D: '自然语气、适合移动端的短句，流畅处理异议。',
-        adv3T: '会前简报', adv3D: '在进入成交电话前获得一行清晰摘要。',
-        conKicker: '02 • 现状对比', conTitle: '使用 Zayen AI 前后', conBadT: '没有筛选系统',
-        conBadList: ['• 每晚都在重复回答价格问题。', '• “要 PDF”淹没了真实买家。', '• 高意向客户等待太久而流失。', '• 日程被低质量电话占满。'],
-        conGoodT: '接入 Zayen AI 助手后',
-        conGoodList: ['• 5 秒内即时回复，24/7。', '• 内置防注入与防 PDF 陷阱。', '• 重复异议时自动调整话术。', '• 自动分流：优先、培育或淘汰。'],
-        roiKicker: '03 • 节省时间', roiTitle: '测算你的回报', roiDmLbl: '每日私信数', roiMinLbl: '每条手动耗时（分钟）', roiRateLbl: '你的时薪（€）', roiHoursLbl: '节省时间', roiMoneyLbl: '挽回价值', roiDmUnit: '条/天', roiMonthUnit: '/月',
-        simKicker: '04 • 实时 AI 大脑', simTitle: '在线测试 AI', rewindBtn: '↺ 重置', roleCoach: '教练', roleVendor: '卖家', roleAgency: '机构',
+        navSub: '定制 AI', navConstat: '现状对比', navLive: 'AI 大脑实测', navGain: '节省时间', navPilote: '试点方案', navAvis: '用户评价', navCta: '立即测试 AI',
+        heroBadge: '停止浪费时间。', heroT1: '过滤私信里的围观者。', heroT2: '只留住真正的买家。',
+        heroDesc: '根据您的业务定制的 AI 助手，全天候 24/7 自动回复私信，筛选预算与紧迫度，并在您打开日程前准备好潜在客户档案。',
+        heroDeploy: '可部署到您的私信平台：', heroCta1: '启动模拟器', heroCta2: '测算投资回报',
+        kpiTitle: '实时诊断', kpiSub: 'V5 Ultra 大脑', kpi1Lbl: '响应时间', kpi1Sub: '24/7 • 全天候在线', kpi2Lbl: '过滤无效私信', kpi2Sub: '非精准客户',
+        kpiNote: '<span class="font-bold text-brand-goldLight">自动分流：</span>高意向客户会被标记为 <span class="font-bold text-brand-emeraldLight">优先跟进 (PRIORITAIRE)</span>，并生成会前简报。',
+        advKicker: '01 • 核心优势', advTitle: '专为成交打造的精准漏斗',
+        adv1T: '精准分流', adv1D: '通过多维度实时评分，自动区分无预算的围观者与准备投资的真实客户。',
+        adv2T: '零摩擦沟通', adv2D: '语气自然、适合手机阅读的短句，并流畅应对价格、时间、PDF资料、考虑一下等常见异议。',
+        adv3T: '会前客户档案', adv3D: '在开启成交电话前，一键获取包含分流状态、评分、对话记忆与关键信号的精简档案。',
+        conKicker: '02 • 现状对比', conTitle: '使用 Zayen AI 前后对比', conBadT: '没有筛选系统时',
+        conBadList: ['• 每晚都在重复回复相同的报价问题。', '• “免费领 PDF”的围观者淹没了真正买家。', '• 高意向客户等待太久，流失到竞争对手那里。', '• 日程表被无预算、不精准的电话塞满。'],
+        conGoodT: '使用 Zayen AI 助手后',
+        conGoodList: ['• 5 秒内即时回复，全年 24/7 无休。', '• 内置防提示词注入防火墙与防白嫖 PDF 机制。', '• 具备对话记忆，异议重复出现时自动调整话术。', '• 自动分流：优先跟进、培育跟进或直接过滤。'],
+        roiKicker: '03 • 节省时间', roiTitle: '模拟您的收益与效率提升', roiDmLbl: '每天收到的私信数', roiMinLbl: '每条私信手动耗时', roiRateLbl: '您的时薪价值 (€)', roiHoursLbl: '每月节省时间', roiMoneyLbl: '每月挽回价值', roiDmUnit: '条/天', roiMonthUnit: '/月',
+        simKicker: '04 • AI 大脑实测', simTitle: '在线实时测试 AI', rewindBtn: '↺ 重置对话', roleCoach: '教练', roleVendor: '卖家', roleAgency: '机构',
         srvOnline: '● Node.js (server.js) 已连接', srvSleep: '● 正在唤醒 Node.js...', srvBusy: '● server.js 正在回复...',
-        qpPrice: '太贵了', qpTime: '我没时间', qpPdf: '发我一份 PDF', qpThink: '我再想想', qpBudget: '预算已准备好',
-        chatPh: '输入消息或异议...', chatSend: '发送', copyBtn: '复制简报', copiedBtn: '✓ 已复制！',
-        ownerKicker: '店主视角', ownerTitle: '实时线索档案', ownerDesc: '对话过程中 AI 会自动填写这些标准并汇总给店主。', ownerGaugeLbl: 'Zayen AI 评分指数',
-        c1: '1. 需求 / 目标', c2: '2. 预算能力', c3: '3. 时间与决策人', c4: '4. 异议 / 阻力', c5: '5. Zayen AI 决策', cReason: '推理分析：',
-        pilKicker: '试点方案', pilTitle: '部署你的定制 AI 助手', pilDesc: '基于你的报价、真实异议和语气校准 V5 Ultra 大脑。', pilCta: '通话前先体验演示',
-        revKicker: '05 • 评价', revTitle: '反馈与评分', revFormTitle: '留下评价', revNamePh: '你的名字', revRolePh: '职业（教练、卖家、机构...）', revNote: '评分', revTextPh: '你对 Zayen AI 的评价...', revSubmit: '发布评价', footFounded: '创始人',
-        welcome: (ctx) => `你好！当前模式：${ctx}。已直连 Node.js (server.js)，发送消息即可测试。`,
-        srvOfflineMsg: 'Zayen AI Node.js 服务器（Render）正在唤醒或暂时不可用，请稍后再试。'
+        qpPrice: '太贵了', qpTime: '我没时间', qpPdf: '发我一份 PDF', qpThink: '我考虑一下', qpBudget: '预算已准备好（高意向测试）',
+        chatPh: '输入消息或异议进行测试...', chatSend: '发送', copyBtn: '复制档案', copiedBtn: '✓ 已复制！',
+        ownerKicker: '老板端实时视角', ownerTitle: '实时生成的客户档案', ownerDesc: '对话进行中，AI 会在后台静默记录关键指标，并总结成发给您的客户评估报告。', ownerGaugeLbl: 'Zayen AI 意向评分指数',
+        c1: '1. 需求 / 目标', c2: '2. 投资预算能力', c3: '3. 时间计划与决策人', c4: '4. 异议 / 顾虑', c5: '5. Zayen AI 分流决定', cReason: '推理分析：',
+        pilKicker: '试点方案', pilTitle: '为您部署专属定制 AI 助手', pilDesc: '我们将基于您的产品、真实客户异议和沟通风格校准 V5 Ultra 大脑，只把高价值买家留给您。', pilCta: '预约前先测试演示',
+        revKicker: '05 • 用户评价', revTitle: '反馈与评分', revFormTitle: '发表评价', revNamePh: '您的姓名', revRolePh: '职业（教练、卖家、机构...）', revNote: '评分', revTextPh: '写下您对 Zayen AI 的体验...', revSubmit: '发布评价', footFounded: '创始人',
+        welcome: (ctx) => `你好！当前模式：${ctx}。发送一条消息即可开始测试。`,
+        srvOfflineMsg: 'Zayen AI 服务器正在唤醒中或暂时不可用，请几秒后再试。'
       }
     };
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function setServerBadge(mode) {
-      const badge = document.getElementById('server-status-badge');
-      if (!badge) return;
-      const t = i18n[state.lang] || i18n.fr;
-      if (mode === 'online') {
-        badge.className = 'rounded-full border border-brand-emerald/60 bg-brand-emerald/15 px-2.5 py-0.5 text-[11px] font-bold text-brand-emeraldLight';
-        badge.textContent = t.srvOnline;
-      } else if (mode === 'busy') {
-        badge.className = 'rounded-full border border-brand-gold/60 bg-brand-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-brand-goldLight';
-        badge.textContent = t.srvBusy;
-      } else {
-        badge.className = 'rounded-full border border-white/20 bg-brand-surface px-2.5 py-0.5 text-[11px] font-bold text-emerald-100/80';
-        badge.textContent = t.srvSleep;
-      }
-    }
 
     function toggleSuperFriend() {
       state.superFriendMode = !state.superFriendMode;
@@ -802,51 +1068,97 @@
       if (!btn) return;
       if (state.superFriendMode) {
         btn.className = 'rounded-xl border border-brand-emerald bg-brand-emerald/20 px-3 py-2 text-xs font-extrabold text-brand-emeraldLight transition hover:bg-brand-emerald/30';
-        btn.textContent = '🤝 Super Ami : ON';
+        btn.textContent = '🤝 Extraverti : ON';
       } else {
         btn.className = 'rounded-xl border border-brand-border bg-brand-card px-3 py-2 text-xs font-extrabold text-emerald-100/70 transition hover:border-brand-gold';
-        btn.textContent = '🤝 Super Ami : OFF';
+        btn.textContent = '🤝 Extraverti : OFF';
       }
     }
 
-    function getDynamicBudgetPrompt() {
-      const map = {
-        fr: `J'ai un budget prêt de 1 500 € pour lancer avec un ${state.specialty}, on peut démarrer cette semaine.`,
-        en: `I have a ready budget of €1,500 to start with a ${state.specialty}, we can begin this week.`,
-        es: `Tengo un presupuesto listo de 1.500 € para empezar con un ${state.specialty} esta semana.`,
-        ar: `لدي ميزانية جاهزة بقيمة 1500 يورو للبدء مع ${state.specialty} هذا الأسبوع.`,
-        zh: `我已准备好 1500 欧元预算，想本周就和 ${state.specialty} 开始合作。`
-      };
-      return map[state.lang] || map.fr;
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setServerBadge(_status) {
+      // Badge technique volontairement masqué dans l'interface
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = ZAYEN_REQUEST_TIMEOUT_MS) {
+      const externalSignal = options.signal;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      const onExternalAbort = () => ctrl.abort();
+      if (externalSignal) {
+        if (externalSignal.aborted) ctrl.abort();
+        else externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+      }
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+        if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
+      }
+    }
+
+    function buildRoleMenus() {
+      ['coach', 'vendor', 'agency'].forEach((role) => {
+        const menu = document.getElementById(`menu-${role}`);
+        if (!menu) return;
+        const list = ROLE_SPECIALTIES[role] || [];
+        menu.innerHTML = list.map((spec) => {
+          const isSelected = state.role === role && state.specialty === spec;
+          const cls = isSelected
+            ? 'bg-brand-emerald text-brand-bg font-extrabold'
+            : 'text-emerald-100/90 hover:bg-brand-card hover:text-brand-goldLight';
+          const safeSpec = spec.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          return `<button type="button" onclick="selectSpecialty('${role}', '${safeSpec}')" class="block w-full rounded-xl px-3 py-2 text-left text-xs transition ${cls}">${escapeHtml(spec)}</button>`;
+        }).join('');
+      });
     }
 
     function calculateROI() {
       const t = i18n[state.lang] || i18n.fr;
       const dm = Number(document.getElementById('roi-dm')?.value || 25);
-      const min = Number(document.getElementById('roi-min')?.value || 4);
+      const mins = Number(document.getElementById('roi-min')?.value || 4);
       const rate = Number(document.getElementById('roi-rate')?.value || 80);
 
-      const savedHours = Math.round(((dm * min * 0.78) / 60) * 30);
-      const savedMoney = savedHours * rate;
+      const dmVal = document.getElementById('roi-dm-val');
+      const minVal = document.getElementById('roi-min-val');
+      const rateVal = document.getElementById('roi-rate-val');
+      if (dmVal) dmVal.textContent = `${dm} ${t.roiDmUnit}`;
+      if (minVal) minVal.textContent = `${mins} min`;
+      if (rateVal) rateVal.textContent = `${rate} €/h`;
 
-      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setTxt('roi-dm-val', `${dm} ${t.roiDmUnit}`);
-      setTxt('roi-min-val', `${min} min`);
-      setTxt('roi-rate-val', `${rate} €/h`);
-      setTxt('roi-hours', `${savedHours.toLocaleString('fr-FR')} h${t.roiMonthUnit}`);
-      setTxt('roi-money', `${savedMoney.toLocaleString('fr-FR')} €${t.roiMonthUnit}`);
+      const monthlyHours = Math.round(((dm * mins * 30) / 60) * 0.78);
+      const monthlyValue = monthlyHours * rate;
+
+      const hoursEl = document.getElementById('roi-hours');
+      const moneyEl = document.getElementById('roi-money');
+      if (hoursEl) hoursEl.textContent = `${monthlyHours} h${t.roiMonthUnit}`;
+      if (moneyEl) moneyEl.textContent = `${monthlyValue.toLocaleString('fr-FR')} €${t.roiMonthUnit}`;
     }
 
     function setLanguage(lang) {
       state.lang = i18n[lang] ? lang : 'fr';
       const t = i18n[state.lang];
+      const langSelect = document.getElementById('lang-select');
+      if (langSelect && langSelect.value !== state.lang) langSelect.value = state.lang;
+
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-      const sel = document.getElementById('lang-select');
-      if (sel) sel.value = state.lang;
 
-      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.innerHTML = val; };
+      const setPh = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.placeholder = val; };
 
       setTxt('nav-sub', t.navSub); setTxt('nav-constat', t.navConstat); setTxt('nav-live', t.navLive);
       setTxt('nav-gain', t.navGain); setTxt('nav-pilote', t.navPilote); setTxt('nav-avis', t.navAvis); setTxt('nav-cta', t.navCta);
@@ -857,235 +1169,31 @@
       setTxt('adv-kicker', t.advKicker); setTxt('adv-title', t.advTitle);
       setTxt('adv-1-t', t.adv1T); setTxt('adv-1-d', t.adv1D); setTxt('adv-2-t', t.adv2T); setTxt('adv-2-d', t.adv2D); setTxt('adv-3-t', t.adv3T); setTxt('adv-3-d', t.adv3D);
       setTxt('con-kicker', t.conKicker); setTxt('con-title', t.conTitle); setTxt('con-bad-t', t.conBadT); setTxt('con-good-t', t.conGoodT);
-
-      const badUl = document.getElementById('con-bad-list');
-      if (badUl) badUl.innerHTML = t.conBadList.map((x) => `<li>${escapeHtml(x)}</li>`).join('');
-      const goodUl = document.getElementById('con-good-list');
-      if (goodUl) goodUl.innerHTML = t.conGoodList.map((x) => `<li>${escapeHtml(x)}</li>`).join('');
-
-      setTxt('roi-kicker', t.roiKicker); setTxt('roi-title', t.roiTitle); setTxt('roi-dm-lbl', t.roiDmLbl);
-      setTxt('roi-min-lbl', t.roiMinLbl); setTxt('roi-rate-lbl', t.roiRateLbl); setTxt('roi-hours-lbl', t.roiHoursLbl); setTxt('roi-money-lbl', t.roiMoneyLbl);
-      calculateROI();
-
+      const badList = document.getElementById('con-bad-list');
+      if (badList && Array.isArray(t.conBadList)) badList.innerHTML = t.conBadList.map((i) => `<li>${escapeHtml(i)}</li>`).join('');
+      const goodList = document.getElementById('con-good-list');
+      if (goodList && Array.isArray(t.conGoodList)) goodList.innerHTML = t.conGoodList.map((i) => `<li>${escapeHtml(i)}</li>`).join('');
+      setTxt('roi-kicker', t.roiKicker); setTxt('roi-title', t.roiTitle); setTxt('roi-dm-lbl', t.roiDmLbl); setTxt('roi-min-lbl', t.roiMinLbl);
+      setTxt('roi-rate-lbl', t.roiRateLbl); setTxt('roi-hours-lbl', t.roiHoursLbl); setTxt('roi-money-lbl', t.roiMoneyLbl);
       setTxt('sim-kicker', t.simKicker); setTxt('sim-title', t.simTitle); setTxt('rewind-btn', t.rewindBtn);
       setTxt('qp-price', t.qpPrice); setTxt('qp-time', t.qpTime); setTxt('qp-pdf', t.qpPdf); setTxt('qp-think', t.qpThink); setTxt('qp-budget', t.qpBudget);
-      const chatInput = document.getElementById('chat-input');
-      if (chatInput) chatInput.placeholder = t.chatPh;
-      setTxt('chat-send-btn', t.chatSend); setTxt('copy-brief-btn', t.copyBtn);
-
+      setPh('chat-input', t.chatPh); setTxt('copy-brief-btn', t.copyBtn);
       setTxt('owner-kicker', t.ownerKicker); setTxt('owner-title', t.ownerTitle); setTxt('owner-desc', t.ownerDesc); setTxt('owner-gauge-lbl', t.ownerGaugeLbl);
       setTxt('crit-1-lbl', t.c1); setTxt('crit-2-lbl', t.c2); setTxt('crit-3-lbl', t.c3); setTxt('crit-4-lbl', t.c4); setTxt('crit-5-lbl', t.c5); setTxt('crit-reason-lbl', t.cReason);
-
       setTxt('pil-kicker', t.pilKicker); setTxt('pil-title', t.pilTitle); setTxt('pil-desc', t.pilDesc); setTxt('pil-cta', t.pilCta);
       setTxt('rev-kicker', t.revKicker); setTxt('rev-title', t.revTitle); setTxt('rev-form-title', t.revFormTitle);
-      const rn = document.getElementById('rev-name'); if (rn) rn.placeholder = t.revNamePh;
-      const rr = document.getElementById('rev-role'); if (rr) rr.placeholder = t.revRolePh;
-      const rt = document.getElementById('rev-text'); if (rt) rt.placeholder = t.revTextPh;
-      setTxt('rev-submit-btn', t.revSubmit); setTxt('foot-founded', t.footFounded);
+      setPh('rev-name', t.revNamePh); setPh('rev-role', t.revRolePh); setPh('rev-text', t.revTextPh); setTxt('rev-submit-btn', t.revSubmit); setTxt('foot-founded', t.footFounded);
 
       updateRoleButtons();
+      calculateROI();
       renderStars();
-      setServerBadge(state.isSending ? 'busy' : (state.serverOnline ? 'online' : 'sleep'));
-    }
-
-    function buildRoleMenus() {
-      ['coach', 'vendor', 'agency'].forEach((role) => {
-        const menu = document.getElementById(`menu-${role}`);
-        if (!menu) return;
-        const list = ROLE_SPECIALTIES[role] || [];
-        menu.innerHTML = list.map((spec) => {
-          const active = state.role === role && state.specialty === spec;
-          const cls = active
-            ? 'w-full rounded-xl bg-brand-emerald/25 px-3 py-2 text-left text-xs font-extrabold text-brand-emeraldLight'
-            : 'w-full rounded-xl px-3 py-2 text-left text-xs font-semibold text-emerald-100/90 hover:bg-white/10';
-          return `<button type="button" onclick="selectSpecialty('${role}', '${spec.replace(/'/g, "\\'")}')" class="${cls}">${escapeHtml(spec)}</button>`;
-        }).join('');
-      });
-    }
-
-    async function fetchWithTimeout(url, options = {}, timeoutMs = ZAYEN_REQUEST_TIMEOUT_MS) {
-      const controller = new AbortController();
-      const externalSignal = options.signal;
-      let onExternalAbort = null;
-
-      if (externalSignal) {
-        if (externalSignal.aborted) {
-          controller.abort();
-        } else {
-          onExternalAbort = () => controller.abort();
-          externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+      renderReviews();
+      if (typeof state.turns === 'number' && state.turns === 0) {
+        const box = document.getElementById('chat-box');
+        if (box) {
+          box.innerHTML = '';
+          appendMessage('ai', t.welcome(`${state.specialty} (${state.channel.toUpperCase()})`));
         }
-      }
-
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(url, { ...options, signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-        if (externalSignal && onExternalAbort) {
-          externalSignal.removeEventListener('abort', onExternalAbort);
-        }
-      }
-    }
-
-    function sleep(ms) {
-      return new Promise((resolve) => setTimeout(resolve, ms));
-    }
-
-    async function checkServerHealth() {
-      if (state.healthCheckInFlight) return state.serverOnline;
-      state.healthCheckInFlight = true;
-      try {
-        const res = await fetchWithTimeout(
-          ZAYEN_HEALTH_URL,
-          { cache: 'no-store' },
-          ZAYEN_HEALTH_TIMEOUT_MS
-        );
-        if (res.ok) {
-          state.serverOnline = true;
-          if (!state.isSending) setServerBadge('online');
-          return true;
-        }
-      } catch (_) {}
-      state.serverOnline = false;
-      if (!state.isSending) setServerBadge('sleep');
-      return false;
-    }
-
-    function prewakeServerOnce() {
-      if (wakeupTriggered || state.serverOnline || state.healthCheckInFlight) return;
-      wakeupTriggered = true;
-      setServerBadge('sleep');
-      checkServerHealth().finally(() => {
-        if (!state.serverOnline) wakeupTriggered = false;
-      });
-    }
-
-    function updateRoleButtons() {
-      const t = i18n[state.lang] || i18n.fr;
-      const labels = { coach: t.roleCoach, vendor: t.roleVendor, agency: t.roleAgency };
-      const activeCls = 'rounded-xl border border-brand-emerald bg-brand-emerald px-4 py-2 text-xs font-extrabold text-brand-bg transition';
-      const idleCls = 'rounded-xl border border-brand-border bg-brand-card px-4 py-2 text-xs font-extrabold text-emerald-100 transition hover:border-brand-gold';
-
-      ['coach', 'vendor', 'agency'].forEach((r) => {
-        const btn = document.getElementById(`role-${r}`);
-        if (!btn) return;
-        const isCurrent = state.role === r;
-        btn.className = isCurrent ? activeCls : idleCls;
-        btn.textContent = isCurrent ? `${labels[r]} ▾ (${state.specialty})` : `${labels[r]} ▾`;
-      });
-    }
-
-    function toggleRoleMenu(role) {
-      ['coach', 'vendor', 'agency'].forEach((r) => {
-        const m = document.getElementById(`menu-${r}`);
-        if (!m) return;
-        if (r === role) m.classList.toggle('hidden');
-        else m.classList.add('hidden');
-      });
-    }
-
-    function selectSpecialty(role, spec) {
-      state.role = role;
-      state.specialty = spec;
-      ['coach', 'vendor', 'agency'].forEach((r) => document.getElementById(`menu-${r}`)?.classList.add('hidden'));
-      buildRoleMenus();
-      updateRoleButtons();
-      rewindConversation(false);
-    }
-
-    document.addEventListener('click', (e) => {
-      ['coach', 'vendor', 'agency'].forEach((r) => {
-        const m = document.getElementById(`menu-${r}`);
-        const b = document.getElementById(`role-${r}`);
-        if (!m || m.classList.contains('hidden')) return;
-        if (!m.contains(e.target) && (!b || !b.contains(e.target))) m.classList.add('hidden');
-      });
-    });
-
-    function appendMessage(who, text) {
-      const box = document.getElementById('chat-box');
-      if (!box) return null;
-      const row = document.createElement('div');
-      row.className = who === 'user' ? 'flex justify-end' : 'flex justify-start';
-      const bubble = document.createElement('div');
-      bubble.className = who === 'user'
-        ? 'max-w-[84%] rounded-2xl rounded-br-sm bg-brand-emerald px-4 py-2.5 text-sm font-semibold text-brand-bg'
-        : 'max-w-[84%] rounded-2xl rounded-bl-sm border border-brand-border bg-brand-card px-4 py-2.5 text-sm leading-relaxed text-emerald-100';
-      bubble.textContent = text;
-      row.appendChild(bubble);
-      box.appendChild(row);
-      box.scrollTop = box.scrollHeight;
-      return bubble;
-    }
-
-    function updateBriefAndOwnerCard() {
-      const score = Math.max(0, Math.min(100, Number(state.leadScore) || 10));
-      const card = state.liveCard || {};
-      const decision = card.decision || (score >= 75 ? 'PRIORITAIRE' : (score >= 45 ? 'A_NOURRIR' : 'A_ECARTER'));
-
-      const briefEl = document.getElementById('brief-text');
-      if (briefEl) {
-        briefEl.textContent = `Routage : ${decision} • Score : ${score}/100 • Mémoire : ${state.turns} tour(s) • Signal : ${state.lastObjection}`;
-      }
-
-      const diagBadge = document.getElementById('diag-badge');
-      if (diagBadge) diagBadge.textContent = `${score}% Score Lead`;
-
-      const pill = document.getElementById('live-score-pill');
-      if (pill) pill.textContent = `Score : ${score} % • ${decision}`;
-
-      const num = document.getElementById('live-score-num');
-      if (num) num.textContent = `${score} / 100`;
-
-      const bar = document.getElementById('live-score-bar');
-      if (bar) bar.style.width = `${score}%`;
-
-      const setC = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setC('crit-need', card.need || 'Non identifié');
-      setC('crit-budget', card.budget || 'À vérifier');
-      setC('crit-timing', card.timing || 'Standard');
-      setC('crit-objection', card.objection || 'Aucun frein');
-      setC('crit-decision', decision);
-      setC('crit-reasoning', card.reasoning || 'Analyse en cours.');
-    }
-
-    function rewindConversation(notifyServer = true) {
-      if (state.activeAbortController) {
-        state.activeAbortController.abort();
-        state.activeAbortController = null;
-      }
-      state.isSending = false;
-      const sendBtn = document.getElementById('chat-send-btn');
-      if (sendBtn) sendBtn.disabled = false;
-
-      const oldId = state.conversationId;
-      state.conversationId = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-      state.leadScore = 10;
-      state.turns = 0;
-      state.lastObjection = 'En attente';
-      state.memory = { qualified: false };
-      state.liveCard = {
-        need: 'Non identifié',
-        budget: 'À vérifier',
-        timing: 'Standard',
-        objection: 'Aucun frein',
-        decision: 'A_NOURRIR',
-        reasoning: 'Nouveau fil initialisé. En attente du premier message.'
-      };
-
-      const box = document.getElementById('chat-box');
-      if (box) box.innerHTML = '';
-      const t = i18n[state.lang] || i18n.fr;
-      appendMessage('ai', t.welcome(`${state.specialty} (${state.channel.toUpperCase()})`));
-      updateBriefAndOwnerCard();
-
-      if (notifyServer && oldId) {
-        fetchWithTimeout(ZAYEN_RESET_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ conversationId: oldId })
-        }, 6000).catch(() => {});
       }
     }
 
@@ -1117,6 +1225,13 @@
       const loadingBubble = appendMessage('ai', state.serverOnline ? t.srvBusy : t.srvSleep);
       setServerBadge(state.serverOnline ? 'busy' : 'sleep');
 
+      const startedAt = performance.now();
+      const slowHintTimer = setTimeout(() => {
+        if (state.isSending && loadingBubble) {
+          loadingBubble.textContent = `${t.srvSleep} (réveil Render en cours...)`;
+        }
+      }, 4500);
+
       const controller = new AbortController();
       state.activeAbortController = controller;
 
@@ -1133,19 +1248,12 @@
       let lastError = null;
 
       try {
-        if (!state.serverOnline) {
-          await checkServerHealth();
-          loadingBubble.textContent = t.srvBusy;
-          setServerBadge('busy');
-        }
-
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
           try {
             if (attempt > 1) {
               loadingBubble.textContent = t.srvSleep;
               setServerBadge('sleep');
-              await checkServerHealth();
-              await sleep(600);
+              await sleep(400);
               loadingBubble.textContent = t.srvBusy;
               setServerBadge('busy');
             }
@@ -1169,9 +1277,11 @@
             }
 
             if (!res.ok || !data.ok) {
-              loadingBubble.textContent = data?.error || t.srvOfflineMsg;
-              setServerBadge('sleep');
-              return;
+              if (attempt < maxAttempts) {
+                lastError = new Error(data?.error || `HTTP ${res.status}`);
+                continue;
+              }
+              throw new Error(data?.error || `HTTP ${res.status}`);
             }
 
             state.serverOnline = true;
@@ -1202,12 +1312,35 @@
           }
         }
 
+        throw lastError || new Error('Serveur indisponible');
+      } catch (_fallbackErr) {
+        // Relais automatique sur le Cerveau V5 Ultra intégré dans index.html
         state.serverOnline = false;
         setServerBadge('sleep');
-        loadingBubble.textContent = lastError?.name === 'AbortError'
-          ? `${t.srvOfflineMsg} (délai dépassé)`
-          : t.srvOfflineMsg;
+        const local = runLocalBrainV5Ultra(clean, {
+          conversationId: state.conversationId,
+          role: state.specialty,
+          channel: state.channel,
+          lang: state.lang,
+          superFriendMode: state.superFriendMode
+        });
+        state.turns += 1;
+        state.lastObjection = clean.slice(0, 48);
+        loadingBubble.textContent = local.reply;
+        if (local.meta) {
+          state.leadScore = Math.max(0, Math.min(100, Number(local.meta.score ?? state.leadScore) || state.leadScore));
+          state.liveCard = {
+            need: local.meta.need || state.liveCard.need,
+            budget: local.meta.budget || state.liveCard.budget,
+            timing: local.meta.timing || state.liveCard.timing,
+            objection: local.meta.objection || state.liveCard.objection,
+            decision: local.meta.route || state.liveCard.decision,
+            reasoning: local.meta.reasoning || state.liveCard.reasoning
+          };
+        }
+        updateBriefAndOwnerCard();
       } finally {
+        clearTimeout(slowHintTimer);
         if (state.activeAbortController === controller) {
           state.activeAbortController = null;
         }
@@ -1253,6 +1386,10 @@
     function renderReviews() {
       const list = document.getElementById('reviews-list');
       if (!list) return;
+      if (!state.reviews.length) {
+        list.innerHTML = `<div class="rounded-2xl border border-brand-border bg-brand-surface/70 p-4 text-xs text-emerald-100/65">Aucun avis publié pour le moment. Soyez le premier à partager votre retour.</div>`;
+        return;
+      }
       list.innerHTML = state.reviews.map((r) => {
         const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
         return `
@@ -1289,6 +1426,139 @@
       setStars(5);
     }
 
+    // Fonctions UI & serveur manquantes (corrige ReferenceError au chargement)
+    function updateRoleButtons() {
+      const t = i18n[state.lang] || i18n.fr;
+      const map = { coach: t.roleCoach, vendor: t.roleVendor, agency: t.roleAgency };
+      ['coach', 'vendor', 'agency'].forEach((r) => {
+        const btn = document.getElementById(`role-${r}`);
+        if (!btn) return;
+        const active = state.role === r;
+        btn.textContent = `${map[r]} ▾`;
+        btn.className = active
+          ? 'rounded-xl border border-brand-emerald bg-brand-emerald px-4 py-2 text-xs font-extrabold text-brand-bg transition'
+          : 'rounded-xl border border-brand-border bg-brand-card px-4 py-2 text-xs font-extrabold text-emerald-100 transition hover:border-brand-gold';
+      });
+    }
+
+    function toggleRoleMenu(role) {
+      ['coach', 'vendor', 'agency'].forEach((r) => {
+        const m = document.getElementById(`menu-${r}`);
+        if (!m) return;
+        if (r === role) m.classList.toggle('hidden');
+        else m.classList.add('hidden');
+      });
+    }
+
+    function selectSpecialty(role, spec) {
+      state.role = role;
+      state.specialty = spec;
+      ['coach', 'vendor', 'agency'].forEach((r) => {
+        const m = document.getElementById(`menu-${r}`);
+        if (m) m.classList.add('hidden');
+      });
+      buildRoleMenus();
+      updateRoleButtons();
+      rewindConversation(false);
+    }
+
+    function appendMessage(sender, text) {
+      const box = document.getElementById('chat-box');
+      if (!box) return null;
+      const wrap = document.createElement('div');
+      wrap.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'max-w-[82%] rounded-2xl rounded-br-sm bg-brand-emerald px-4 py-2.5 text-sm font-semibold text-brand-bg shadow'
+        : 'max-w-[85%] rounded-2xl rounded-bl-sm border border-brand-border bg-brand-card px-4 py-2.5 text-sm text-emerald-50 shadow';
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+      return bubble;
+    }
+
+    function updateBriefAndOwnerCard() {
+      const score = Math.max(0, Math.min(100, Number(state.leadScore) || 0));
+      const diag = document.getElementById('diag-badge');
+      const pill = document.getElementById('live-score-pill');
+      const num = document.getElementById('live-score-num');
+      const bar = document.getElementById('live-score-bar');
+      const brief = document.getElementById('brief-text');
+
+      if (diag) diag.textContent = `${score}% Score Lead`;
+      if (pill) pill.textContent = `Score : ${score} % • ${state.liveCard.decision}`;
+      if (num) num.textContent = `${score} / 100`;
+      if (bar) bar.style.width = `${score}%`;
+      if (brief) {
+        brief.textContent = `Routage : ${state.liveCard.decision} • Score : ${score}/100 • Mémoire : ${state.turns} tour(s) • Signal : ${state.lastObjection}`;
+      }
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('crit-need', state.liveCard.need);
+      setTxt('crit-budget', state.liveCard.budget);
+      setTxt('crit-timing', state.liveCard.timing);
+      setTxt('crit-objection', state.liveCard.objection);
+      setTxt('crit-decision', state.liveCard.decision);
+      setTxt('crit-reasoning', state.liveCard.reasoning);
+    }
+
+    function rewindConversation(notifyServer = true) {
+      if (state.activeAbortController) {
+        try { state.activeAbortController.abort(); } catch (_) {}
+        state.activeAbortController = null;
+      }
+      state.isSending = false;
+      const oldId = state.conversationId;
+      LOCAL_BRAIN_PROFILES.delete(oldId);
+      state.conversationId = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      state.leadScore = 10;
+      state.turns = 0;
+      state.lastObjection = 'En attente';
+      state.liveCard = {
+        need: 'Non identifié',
+        budget: 'À vérifier',
+        timing: 'Standard',
+        objection: 'Aucun frein',
+        decision: 'A_NOURRIR',
+        reasoning: 'En attente du premier message.'
+      };
+      const box = document.getElementById('chat-box');
+      if (box) {
+        box.innerHTML = '';
+        const t = i18n[state.lang] || i18n.fr;
+        appendMessage('ai', t.welcome(`${state.specialty} (${state.channel.toUpperCase()})`));
+      }
+      updateBriefAndOwnerCard();
+
+      if (notifyServer) {
+        fetchWithTimeout(ZAYEN_RESET_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ conversationId: oldId })
+        }, 5000).catch(() => {});
+      }
+    }
+
+    async function checkServerHealth() {
+      if (state.healthCheckInFlight) return;
+      state.healthCheckInFlight = true;
+      try {
+        const res = await fetchWithTimeout(ZAYEN_HEALTH_URL, { method: 'GET' }, ZAYEN_HEALTH_TIMEOUT_MS);
+        state.serverOnline = res.ok;
+      } catch (_) {
+        state.serverOnline = false;
+      } finally {
+        state.healthCheckInFlight = false;
+      }
+    }
+
+    function prewakeServerOnce() {
+      if (wakeupTriggered) return;
+      wakeupTriggered = true;
+      checkServerHealth();
+    }
+
     // Initialisation
     buildRoleMenus();
     setLanguage('fr');
@@ -1296,7 +1566,7 @@
     checkServerHealth();
     setInterval(() => {
       if (!document.hidden && !state.isSending) checkServerHealth();
-    }, 35000);
+    }, 20000);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && !state.isSending) checkServerHealth();
     });
